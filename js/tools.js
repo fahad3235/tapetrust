@@ -14,8 +14,12 @@ import {
   fetchGitHubTarget,
   initNavMenu
 } from './live.js';
-import { initLangToggle } from './i18n.js';
+import { initLangToggle, applyTranslations, getCurrentLang } from './i18n.js';
 import { getIcon } from './icons.js';
+
+function syncLang() {
+  applyTranslations(getCurrentLang());
+}
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -264,6 +268,7 @@ function initCloneTools() {
       } catch {
         copyStatus.textContent = 'Clipboard permission denied; select and copy the JSON block directly.';
       }
+      syncLang();
     });
   }
 
@@ -277,6 +282,7 @@ function initCloneTools() {
     if (!query) {
       resultBox.innerHTML =
         '<p class="field-hint">Enter a 0x BSC address, Solana address, or token symbol to query.</p>';
+      syncLang();
       return;
     }
 
@@ -292,6 +298,7 @@ function initCloneTools() {
         <span class="badge badge-demo">Querying</span>
       </div>
     `;
+    syncLang();
 
     const [goPlusRes, dexRes] = await Promise.all([
       isEvm ? fetchGoPlus(query) : Promise.resolve({ ok: false }),
@@ -303,6 +310,7 @@ function initCloneTools() {
       renderGoPlusResult(goPlusRes, isEvm),
       renderDexScreenerResult(dexRes)
     ].join('');
+    syncLang();
   };
 
   form.addEventListener('submit', (event) => {
@@ -393,6 +401,7 @@ function initFoundationTools() {
         usd > 0
           ? `$${usd.toFixed(0)} equals ${medianBem.toFixed(1)} BEM at $6.80 median vs ${impliedBem.toFixed(1)} BEM at ~$24 implied`
           : 'Enter a positive USD amount to compare BEM payouts.';
+      syncLang();
     };
 
     usdInput.addEventListener('input', updateCalc);
@@ -417,6 +426,7 @@ function initFoundationTools() {
   refreshBtn.addEventListener('click', async () => {
     refreshBtn.disabled = true;
     statusBadge.textContent = 'Checking live...';
+    syncLang();
 
     const [grantsRes, bscRes] = await Promise.all([
       fetchFoundationLive(),
@@ -469,6 +479,7 @@ function initFoundationTools() {
     }
 
     refreshBtn.disabled = false;
+    syncLang();
   });
 }
 
@@ -608,6 +619,7 @@ function initRadarDiffInspector() {
 
     createdAEl.textContent = ghCache.get(spec.dup.repoA) || '2026-12-07T08:30Z Radar snapshot';
     createdBEl.textContent = ghCache.get(spec.dup.repoB) || '2026-12-07T08:30Z Radar snapshot';
+    syncLang();
 
     Promise.all([
       getCachedCreated(spec.dup.repoA),
@@ -616,6 +628,7 @@ function initRadarDiffInspector() {
       if (activeKey !== spec.key) return;
       createdAEl.textContent = createdA;
       createdBEl.textContent = createdB;
+      syncLang();
     });
   };
 
@@ -633,6 +646,9 @@ function initTools() {
   initFoundationTools();
   initMethodTools();
   initRadarDiffInspector();
+  window.addEventListener('tapetrust:langchange', () => {
+    applyTranslations(getCurrentLang());
+  });
 }
 
 if (typeof document !== 'undefined') {

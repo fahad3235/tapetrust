@@ -20,7 +20,13 @@ import {
   fetchGitHubTarget,
   initNavMenu
 } from './live.js';
-import { initLangToggle } from './i18n.js';
+import { applyTranslations, getCurrentLang, initLangToggle } from './i18n.js';
+
+function syncTranslations() {
+  if (typeof document !== 'undefined') {
+    applyTranslations(getCurrentLang());
+  }
+}
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -316,6 +322,7 @@ function renderHeroSearchResults(container, matches, query, { githubLiveHtml = '
   }
 
   container.innerHTML = parts.join('');
+  syncTranslations();
 }
 
 function initHeroSearch() {
@@ -411,7 +418,7 @@ function initDieMap() {
         <h3>Slot ${padded}: EMPTY</h3>
         <span class="badge badge-unverified">0 / 14 lit</span>
       </div>
-      <p>Live Proof-of-Build index on foundation.tapeout.net shows EMPTY SLOTS as of 2026-12-10 13:07 Dhaka. Five gates are required to light Slot ${padded}:</p>
+      <p>Live Proof-of-Build index on tapeout.foundation shows EMPTY SLOTS as of 2026-12-10 13:07 Dhaka. Five gates are required to light Slot ${padded}:</p>
       <ol>
         <li>Public GitHub repository plus pinned 40-char commit SHA.</li>
         <li>Built artifact plus 64-char SHA-256 hash.</li>
@@ -421,6 +428,7 @@ function initDieMap() {
       </ol>
       <div><a class="btn-secondary btn-sm" href="${getBasePrefix()}registry/">Open PoB registry</a></div>
     `;
+    syncTranslations();
   };
 
   for (const padEl of pads) {
@@ -517,6 +525,7 @@ function initNandLab() {
         statusText.textContent = 'Output Q = 1: at least one proof gate is missing, so TapeTrust keeps the PoB slot unlit.';
       }
     }
+    syncTranslations();
   };
 
   btnA.addEventListener('click', () => {
@@ -539,6 +548,7 @@ function initNandLab() {
       const v = NETLIST_VARIANTS[variantIdx];
       hashNetlist.textContent = v.netlist;
       hashDigest.textContent = `SHA-256: ${v.sha256}`;
+      syncTranslations();
     });
   }
 
@@ -619,6 +629,7 @@ function renderMintSim() {
     </div>
     <p class="num">Starting supply: ${fmt(sim.startingSupply)} BEM | Simulated totalSupply: ${fmt(sim.simulatedSupply)} BEM vs ${fmt(sim.maxSupply)} MAX_SUPPLY constant${overNote}.</p>
   `;
+  syncTranslations();
 }
 
 function initMintSimulator() {
@@ -660,12 +671,14 @@ async function refreshBscSummary({ onContractPage = false } = {}) {
 
   if (onContractPage && rpcStatusNote) {
     rpcStatusNote.textContent = 'Querying BSC JSON-RPC...';
+    syncTranslations();
   }
 
   const res = await fetchBscLive();
   if (!res.ok) {
     if (onContractPage && rpcStatusNote) {
       rpcStatusNote.textContent = `Live RPC unavailable (${res.error}); showing ${META.fetchedLabel} snapshot.`;
+      syncTranslations();
     }
     return;
   }
@@ -703,6 +716,7 @@ async function refreshBscSummary({ onContractPage = false } = {}) {
   if (rpcStatusNote) {
     rpcStatusNote.textContent = 'Live BSC RPC verified; BscScan returned HTTP 403 on 2026-12-10.';
   }
+  syncTranslations();
 }
 
 function initContractPage() {
@@ -802,6 +816,7 @@ function initExpiryCountdownQueue() {
       `;
     })
     .join('');
+  syncTranslations();
 }
 
 function initPobLiveRefresh() {
@@ -811,6 +826,7 @@ function initPobLiveRefresh() {
 
   btn.addEventListener('click', async () => {
     note.textContent = 'Checking tapeout.foundation...';
+    syncTranslations();
     const res = await fetchFoundationLive();
     if (res.ok || res.pobOk) {
       const grantsPart = res.ok ? `grants.json: ${res.grantsCount}` : 'grants.json unavailable';
@@ -819,6 +835,7 @@ function initPobLiveRefresh() {
     } else {
       note.textContent = `Snapshot 2026-12-10 13:07 Dhaka (live browser check unavailable: ${res.error})`;
     }
+    syncTranslations();
   });
 }
 
@@ -833,12 +850,17 @@ function initSlsaCopy() {
       await navigator.clipboard.writeText(block.textContent || '');
       if (label) {
         label.textContent = 'Copied';
+        syncTranslations();
         setTimeout(() => {
           label.textContent = 'Copy YAML';
+          syncTranslations();
         }, 1800);
       }
     } catch {
-      if (label) label.textContent = 'Select manually';
+      if (label) {
+        label.textContent = 'Select manually';
+        syncTranslations();
+      }
     }
   });
 }
@@ -998,14 +1020,18 @@ function initPobValidator() {
             await navigator.clipboard.writeText(jsonBlock.textContent || '');
           }
           copyJsonBtn.textContent = 'Copied JSON';
+          syncTranslations();
           setTimeout(() => {
             copyJsonBtn.textContent = 'Copy submission JSON';
+            syncTranslations();
           }, 1800);
         } catch {
           copyJsonBtn.textContent = 'Select JSON manually';
+          syncTranslations();
         }
       });
     }
+    syncTranslations();
   });
 }
 
@@ -1023,6 +1049,9 @@ if (typeof document !== 'undefined') {
   initPobLiveRefresh();
   initSlsaCopy();
   initPobValidator();
+  window.addEventListener('tapetrust:langchange', () => {
+    syncTranslations();
+  });
 }
 
 export {

@@ -4,7 +4,7 @@ export const META = {
   fetchedLabel: '2026-12-10 13:11 Dhaka (+06)',
   bscScanStatus: 'HTTP 403 on 2026-12-10; verified directly via BSC JSON-RPC and GoPlus.',
   officialSite: 'https://tapeout.net',
-  foundationSite: 'https://foundation.tapeout.net',
+  foundationSite: 'https://tapeout.foundation',
   radarSite: 'https://radar.tapeout.net'
 };
 
@@ -566,7 +566,7 @@ export const WHY_PROBLEMS = [
     title: 'Foundation transparency is missing and approx. BEM figures contradict the stated method',
     status: 'CONTRADICTED',
     checkedDate: '2026-12-10 13:09 Dhaka',
-    sources: 'foundation.tapeout.net, grant-application.txt, BSC RPC, CoinGecko',
+    sources: 'tapeout.foundation, grant-application.txt, BSC RPC, CoinGecko',
     summary:
       'Charter, grants policy, and treasury ledger return 404 despite grant-application.txt requiring applicants to attest reading the Charter and grants policy (citing sections 7-8). Signers unnamed 33 days past 11-07. grants.json is [] (due 11 Dec). Multisig 0x04B649076a11819EF7AdA36e02DD55e0923550Ee holds 3,660.92 BEM (X Layer address unpublished). Accelerate pool 326.01 BEM has no rules or winners. Printed approx. BEM figures imply ~$24/BEM vs $6.74 live and $6.80 7-day median (3.56x stale: Micro $120-$250 = 17.6-36.8 BEM, not 5-10 BEM).'
   }

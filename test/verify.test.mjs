@@ -74,6 +74,7 @@ test('required package and repository files exist', async () => {
     '.env.example',
     'README.md',
     'js/i18n.js',
+    'js/i18n-zh.js',
     'scripts/refresh-snapshots.mjs',
     '.github/workflows/refresh-snapshots.yml',
     'api/registry.json',
@@ -188,7 +189,22 @@ test('all 8 HTML pages exist with zero emojis and zero exclamation marks', async
       null,
       `${page} must not contain root-absolute internal links (found: ${rootAbsoluteRef?.join(', ')})`
     );
+
+    assert.equal(
+      /foundation\.tapeout\.net/i.test(html),
+      false,
+      `${page} must not contain stale foundation.tapeout.net URL`
+    );
   }
+});
+
+test('js/i18n-zh.js exports translateTextToZh', async () => {
+  const zhMod = await import('../js/i18n-zh.js');
+  assert.equal(
+    typeof zhMod.translateTextToZh,
+    'function',
+    'js/i18n-zh.js must export translateTextToZh function'
+  );
 });
 
 test('canonical addresses and verbatim BEM verdict are present', async () => {
