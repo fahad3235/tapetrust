@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar Audit - TapeTrust</title>
+  <meta name="description" content="Audit of radar.tapeout.net snapshot (2026-12-07T08:30Z): 405 projects, 4 proven duplicate repo pairs with fork: false, 404 dead links, TinyTapeout exclusion, and 30-repo sample.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M8 1.75 13.25 4v3.75c0 3.25-2.2 5.75-5.25 6.5-3.05-.75-5.25-3.25-5.25-6.5V4L8 1.75Z"/><path d="M5.75 8.1 7.25 9.6l3-3.1"/></svg>
+        <span>TapeTrust</span>
+      </a>
+      <button id="lang-toggle" class="btn-secondary btn-sm lang-btn" type="button">中文 / EN</button>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M2.5 4.25h11"/><path d="M2.5 8h11"/><path d="M2.5 11.75h11"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav id="primary-nav" class="nav-list" aria-label="Primary">
+        <a class="nav-link" href="../registry/" data-i18n="nav.registry">Registry</a>
+        <a class="nav-link" href="../contract/" data-i18n="nav.contract">Contract</a>
+        <a class="nav-link" href="../clones/" data-i18n="nav.clones">Clones</a>
+        <a class="nav-link" href="../radar/" aria-current="page" data-i18n="nav.radar">Radar</a>
+        <a class="nav-link" href="../foundation/" data-i18n="nav.foundation">Foundation</a>
+        <a class="nav-link" href="../why/" data-i18n="nav.why">Why</a>
+        <a class="nav-link" href="../method/" data-i18n="nav.method">Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="page-head">
+      <h1 data-i18n="radar.title">Radar Audit</h1>
+      <p data-i18n="radar.sub">Verification of radar.tapeout.net snapshot generated 2026-12-07T08:30Z and checked against the GitHub REST API on 2026-12-10 between 13:08 and 13:20 Dhaka (+06).</p>
+    </section>
+
+    <section class="section" aria-label="Radar snapshot statistics">
+      <div class="stat-grid">
+        <article class="stat-card">
+          <div class="stat-label">Listed projects and owners</div>
+          <div class="stat-value num">405 / 349</div>
+          <div class="stat-meta">Snapshot 2026-12-07T08:30Z</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">No licence / Zero stars</div>
+          <div class="stat-value num">228 / 379</div>
+          <div class="stat-meta">78 total stars across 405 repos</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Self-reported claims</div>
+          <div class="stat-value num">246 / 42</div>
+          <div class="stat-meta">246 mainnet claims, 42 BEM claims</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Verified revenue</div>
+          <div class="stat-value num">0</div>
+          <div class="stat-meta">312 active devs, 296 repos, 12,608 commits (30d)</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="duplicates-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="duplicates-heading">Proven duplicate pairs</h2>
+          <p>Four pairs with byte-identical SHA-256 hashes or matching file sets where GitHub API returns fork: false for every pair. Across the index, 15 project names are shared by 39 repositories.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Repository A</th>
+              <th>Repository B</th>
+              <th>Shared file and SHA-256 evidence</th>
+              <th>GitHub API fork status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">ValentineCodes/tapout</td>
+              <td class="mono">tapehost/tapout</td>
+              <td class="num">SHA256 471bbff3, 34 / 34 files identical</td>
+              <td><span class="badge badge-warn">fork: false</span></td>
+            </tr>
+            <tr>
+              <td class="mono">a18604585304-hub/remembrance-seal</td>
+              <td class="mono">agent-evidence-lab/remembrance-seal</td>
+              <td class="num">SHA256 f58ac13f, 6 / 6 files identical</td>
+              <td><span class="badge badge-warn">fork: false</span></td>
+            </tr>
+            <tr>
+              <td class="mono">sangyeol-park9735/tapelens</td>
+              <td class="mono">sultanov-dev26/tapelens</td>
+              <td class="num">9 / 9 shared files</td>
+              <td><span class="badge badge-warn">fork: false</span></td>
+            </tr>
+            <tr>
+              <td class="mono">isthatananya/breakwaterr</td>
+              <td class="mono">harshshukla9/breakwaterr</td>
+              <td class="num">201 shared files</td>
+              <td><span class="badge badge-warn">fork: false</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="diff-inspector-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="diff-inspector-heading">Duplicate Fingerprint Inspector</h2>
+          <p>Select any of the 4 proven duplicate pairs to inspect side-by-side repository evidence, SHA-256 or shared-file ratios, and why GitHub fork: false bypasses Radar filtering.</p>
+        </div>
+      </div>
+
+      <div id="radar-diff-inspector">
+        <div class="diff-tabs" role="tablist" aria-label="Duplicate repository pairs" style="margin-bottom: var(--sp-4);">
+          <button class="filter-btn btn-sm is-active" type="button" role="tab" aria-selected="true" data-diff-pair="tapout">tapout (34/34)</button>
+          <button class="filter-btn btn-sm" type="button" role="tab" aria-selected="false" data-diff-pair="remembrance-seal">remembrance-seal (6/6)</button>
+          <button class="filter-btn btn-sm" type="button" role="tab" aria-selected="false" data-diff-pair="tapelens">tapelens (9/9)</button>
+          <button class="filter-btn btn-sm" type="button" role="tab" aria-selected="false" data-diff-pair="breakwaterr">breakwaterr (201/217)</button>
+        </div>
+
+        <div class="panel" style="margin-bottom: var(--sp-4);">
+          <div class="panel-head">
+            <strong id="diff-pair-title">tapout duplicate fingerprint</strong>
+            <span id="diff-fork-badge" class="badge badge-warn">GitHub API: fork: false</span>
+          </div>
+          <div class="ratio-bar-track">
+            <div id="diff-ratio-fill" class="ratio-bar-fill" style="width: 100%"></div>
+          </div>
+          <div id="diff-fingerprint-meta" class="field-hint num">README SHA-256: 471bbff3… | Shared files: 34 / 34 (100%) | Radar fork filter missed because GitHub API reports fork: false.</div>
+        </div>
+
+        <div class="diff-grid" id="diff-cards-grid">
+          <article class="diff-card">
+            <div class="panel-head">
+              <h3>Repository A</h3>
+              <span class="badge badge-unverified">Source A</span>
+            </div>
+            <div id="diff-repo-a" class="mono">ValentineCodes/tapout</div>
+            <dl class="kv-list">
+              <dt>Snapshot / GitHub API</dt>
+              <dd id="diff-created-a" class="num">2026-12-07T08:30Z Radar snapshot</dd>
+              <dt>README / File match</dt>
+              <dd id="diff-hash-a" class="mono">SHA-256 471bbff3… (34/34 files)</dd>
+              <dt>fork flag</dt>
+              <dd id="diff-fork-a" class="mono">false</dd>
+            </dl>
+          </article>
+
+          <article class="diff-card">
+            <div class="panel-head">
+              <h3>Repository B</h3>
+              <span class="badge badge-warn">Duplicate match</span>
+            </div>
+            <div id="diff-repo-b" class="mono">tapehost/tapout</div>
+            <dl class="kv-list">
+              <dt>Snapshot / GitHub API</dt>
+              <dd id="diff-created-b" class="num">2026-12-07T08:30Z Radar snapshot</dd>
+              <dt>README / File match</dt>
+              <dd id="diff-hash-b" class="mono">SHA-256 471bbff3… (34/34 files)</dd>
+              <dt>fork flag</dt>
+              <dd id="diff-fork-b" class="mono">false</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="dead-link-heading">
+      <div class="section-head">
+        <h2 id="dead-link-heading">Dead-link watch</h2>
+        <p>Repositories still displayed on Radar after returning HTTP 404 from the GitHub API.</p>
+      </div>
+      <div class="alert-bar alert-bar-danger">
+        <div>
+          <strong class="mono">KAMEVETRICS/opengate</strong>
+          <div>Listed with 20 commits and 0 stars on Radar snapshot.</div>
+        </div>
+        <span class="badge badge-revoked">GitHub API 404 on 2026-12-10, still listed</span>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="unrelated-hardware-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="unrelated-hardware-heading">Unrelated Hardware Projects Excluded by Radar</h2>
+          <p>Hardware and silicon shuttle repositories share the word “tapeout” in semiconductor engineering and are not part of the TapeOut crypto protocol or BEM ecosystem.</p>
+        </div>
+      </div>
+      <article class="panel">
+        <div class="panel-head">
+          <h3>TinyTapeout (Tiny Tapeout)</h3>
+          <span class="badge badge-verified">Unrelated hardware project</span>
+        </div>
+        <dl class="kv-list">
+          <dt>GitHub organization</dt>
+          <dd><a href="https://github.com/orgs/TinyTapeout/repositories" target="_blank" rel="noopener noreferrer">https://github.com/orgs/TinyTapeout/repositories</a></dd>
+          <dt>Official website</dt>
+          <dd><a href="https://tinytapeout.com/" target="_blank" rel="noopener noreferrer">https://tinytapeout.com/</a></dd>
+          <dt>Public repositories</dt>
+          <dd class="num">436 public repos checked on 2026-12-10</dd>
+          <dt>Scope distinction</dt>
+          <dd>Open-source ASIC silicon chip shuttle project. Unrelated to TapeOut or BEM, and explicitly excluded by TapeOut Radar’s ASIC filter.</dd>
+        </dl>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="sample-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="sample-heading">30-repo inspection sample (not all 405)</h2>
+          <p>Explicitly a manual sample of 30 listed repositories, not an audit of all 405 Radar entries.</p>
+        </div>
+      </div>
+      <div class="panel-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>30-repo sample breakdown</h3>
+            <span class="badge badge-demo">Sample: 30 / 405</span>
+          </div>
+          <dl class="kv-list">
+            <dt>Original code</dt>
+            <dd class="num">26 repositories</dd>
+            <dt>Copied / duplicate</dt>
+            <dd class="num">1 repository</dd>
+            <dt>Thin scaffold</dt>
+            <dd class="num">2 repositories</dd>
+            <dt>Unreachable (404)</dt>
+            <dd class="num">1 repository</dd>
+            <dt>Scope boundary</dt>
+            <dd>Do not extrapolate these 30 counts to the remaining 375 repositories.</dd>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Verbatim Radar listing method</h3>
+            <span class="badge badge-unverified">Zero PoB checks</span>
+          </div>
+          <p>Radar aggregates public GitHub metadata (owner count 349, 19,999 total commits, 12,608 commits in 30d, 78 total stars) alongside self-reported deployment tags (246 mainnet claims, 42 BEM claims, 0 verified revenue).</p>
+          <p>Radar does not run SHA-256 duplicate detection across non-fork clones, does not prune 404 repositories in real time, and performs zero builder identity or Proof-of-Build verification.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p data-i18n="footer.disclaimer">TapeTrust is an independent community verification tool, not an official TapeOut product. Snapshot data verified on 2026-12-09 and 2026-12-10.</p>
+        <p>Data snapshot dates: 2026-12-10 on-chain, GoPlus, and Foundation checks; 2026-12-09 baseline audit; 2026-12-07T08:30Z Radar snapshot.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../registry/" data-i18n="nav.registry">Registry</a>
+        <a href="../contract/" data-i18n="nav.contract">Contract</a>
+        <a href="../clones/" data-i18n="nav.clones">Clones</a>
+        <a href="../radar/" data-i18n="nav.radar">Radar</a>
+        <a href="../foundation/" data-i18n="nav.foundation">Foundation</a>
+        <a href="../why/" data-i18n="nav.why">Why</a>
+        <a href="../method/" data-i18n="nav.method">Method</a>
+        <span data-i18n="footer.apiLabel">JSON feeds:</span>
+        <a href="../api/registry.json">/api/registry.json</a>
+        <a href="../api/clones.json">/api/clones.json</a>
+        <a href="../api/contract.json">/api/contract.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TapeTrust: Verify TapeOut tokens, repos, and grants</title>
+  <meta name="description" content="Independent verification ledger for TapeOut contracts, Proof-of-Build slots, clone tokens, Radar duplicates, and Foundation transparency.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="./">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M8 1.75 13.25 4v3.75c0 3.25-2.2 5.75-5.25 6.5-3.05-.75-5.25-3.25-5.25-6.5V4L8 1.75Z"/><path d="M5.75 8.1 7.25 9.6l3-3.1"/></svg>
+        <span>TapeTrust</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list" id="site-nav">
+          <li><a class="nav-link" href="./registry/" data-i18n="nav.registry">Registry</a></li>
+          <li><a class="nav-link" href="./contract/" data-i18n="nav.contract">Contract</a></li>
+          <li><a class="nav-link" href="./clones/" data-i18n="nav.clones">Clones</a></li>
+          <li><a class="nav-link" href="./radar/" data-i18n="nav.radar">Radar</a></li>
+          <li><a class="nav-link" href="./foundation/" data-i18n="nav.foundation">Foundation</a></li>
+          <li><a class="nav-link" href="./why/" data-i18n="nav.why">Why</a></li>
+          <li><a class="nav-link" href="./method/" data-i18n="nav.method">Method</a></li>
+        </ul>
+      </nav>
+      <div class="btn-row">
+        <button type="button" id="lang-toggle" class="btn-secondary btn-sm lang-btn" aria-pressed="false">中文 / EN</button>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M2.5 4.25h11"/><path d="M2.5 8h11"/><path d="M2.5 11.75h11"/></svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading" class="hero-title" data-i18n="home.title">Verify TapeOut tokens, repos, and grants</h1>
+      <p class="hero-sub" data-i18n="home.sub">Check real contracts, Proof-of-Build slots, and duplicates in 30 seconds.</p>
+
+      <form class="search-form" id="hero-search-form" role="search" action="./clones/" method="get">
+        <label for="hero-search-input" class="sr-only">Paste a contract address, GitHub repo/org URL, or project name</label>
+        <input
+          id="hero-search-input"
+          name="q"
+          class="search-input"
+          type="search"
+          placeholder="Paste a contract address, GitHub repo/org URL, or project name"
+          autocomplete="off"
+        >
+        <button type="submit" class="btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.25 3.25"/></svg>
+          <span data-i18n="common.search">Check</span>
+        </button>
+      </form>
+
+      <div class="chip-row" aria-label="Quick verification examples">
+        <button type="button" class="quick-chip" data-query="0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a" title="Real BEM (0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a)">Real BEM (0x5ce0…695a)</button>
+        <button type="button" class="quick-chip" data-query="0x46fca5e03a602acb5d8e9201c2d0060feee26d53" title="B2 clone (0x46fca5e03a602acb5d8e9201c2d0060feee26d53)">B2 clone (0x46fc…6d53)</button>
+        <button type="button" class="quick-chip" data-query="https://github.com/orgs/TinyTapeout/repositories" title="TinyTapeout (https://github.com/orgs/TinyTapeout/repositories)">TinyTapeout org</button>
+        <button type="button" class="quick-chip" data-query="tapehost/tapout" title="tapehost/tapout">tapehost/tapout</button>
+      </div>
+
+      <div id="hero-search-results" class="result-list" aria-live="polite" hidden></div>
+
+      <div class="stat-grid" aria-label="Key verification counters">
+        <article class="stat-card">
+          <span class="stat-label">PoB slots</span>
+          <span class="stat-value">0 / 14 live</span>
+          <span class="stat-meta">Snapshot 2026-12-10 13:07 Dhaka</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Clones watched</span>
+          <span class="stat-value">10 BSC, 7+ Solana</span>
+          <span class="stat-meta">No evidence of scam found</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Radar duplicates</span>
+          <span class="stat-value">4 proven pairs</span>
+          <span class="stat-meta">All report fork: false on GitHub</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">BEM supply</span>
+          <span class="stat-value" id="live-bem-supply">691,461.21 BEM</span>
+          <span class="stat-meta" id="live-bem-meta">Block 138,488,249, 2026-12-10 13:11 Dhaka</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="die-map-heading">
+      <div class="section-head">
+        <h2 id="die-map-heading">PoB Die Map (0 / 14 lit)</h2>
+        <p>Select any of the 14 silicon die pads to inspect the five gates required to light a live Proof-of-Build slot.</p>
+      </div>
+
+      <div class="die-map-wrap">
+        <svg id="die-map-svg" class="die-map-svg" viewBox="0 0 560 220" role="img" aria-label="14-pad PoB silicon die map showing 0 of 14 pads lit">
+          <rect x="12" y="12" width="536" height="196" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <rect x="30" y="92" width="500" height="36" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"/>
+          <text x="280" y="114" text-anchor="middle" fill="currentColor" fill-opacity="0.72" font-size="12" font-family="JetBrains Mono, monospace">POB DIE CORE 0 / 14 LIT (2026-12-10 13:07 DHAKA)</text>
+
+          <g class="die-pad is-selected" data-pad="1" tabindex="0" role="button" aria-label="PoB slot 01: EMPTY">
+            <rect x="24" y="24" width="64" height="54" rx="6"/>
+            <text x="56" y="47" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">01</text>
+            <text x="56" y="65" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+          <g class="die-pad" data-pad="2" tabindex="0" role="button" aria-label="PoB slot 02: EMPTY">
+            <rect x="98" y="24" width="64" height="54" rx="6"/>
+            <text x="130" y="47" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">02</text>
+            <text x="130" y="65" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+          <g class="die-pad" data-pad="3" tabindex="0" role="button" aria-label="PoB slot 03: EMPTY">
+            <rect x="172" y="24" width="64" height="54" rx="6"/>
+            <text x="204" y="47" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">03</text>
+            <text x="204" y="65" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+          <g class="die-pad" data-pad="4" tabindex="0" role="button" aria-label="PoB slot 04: EMPTY">
+            <rect x="246" y="24" width="64" height="54" rx="6"/>
+            <text x="278" y="47" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">04</text>
+            <text x="278" y="65" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+          <g class="die-pad" data-pad="5" tabindex="0" role="button" aria-label="PoB slot 05: EMPTY">
+            <rect x="320" y="24" width="64" height="54" rx="6"/>
+            <text x="352" y="47" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">05</text>
+            <text x="352" y="65" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+          <g class="die-pad" data-pad="6" tabindex="0" role="button" aria-label="PoB slot 06: EMPTY">
+            <rect x="394" y="24" width="64" height="54" rx="6"/>
+            <text x="426" y="47" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">06</text>
+            <text x="426" y="65" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+          <g class="die-pad" data-pad="7" tabindex="0" role="button" aria-label="PoB slot 07: EMPTY">
+            <rect x="468" y="24" width="64" height="54" rx="6"/>
+            <text x="500" y="47" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">07</text>
+            <text x="500" y="65" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+
+          <g class="die-pad" data-pad="8" tabindex="0" role="button" aria-label="PoB slot 08: EMPTY">
+            <rect x="24" y="142" width="64" height="54" rx="6"/>
+            <text x="56" y="165" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">08</text>
+            <text x="56" y="183" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+          <g class="die-pad" data-pad="9" tabindex="0" role="button" aria-label="PoB slot 09: EMPTY">
+            <rect x="98" y="142" width="64" height="54" rx="6"/>
+            <text x="130" y="165" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">09</text>
+            <text x="130" y="183" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+          <g class="die-pad" data-pad="10" tabindex="0" role="button" aria-label="PoB slot 10: EMPTY">
+            <rect x="172" y="142" width="64" height="54" rx="6"/>
+            <text x="204" y="165" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">10</text>
+            <text x="204" y="183" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+          <g class="die-pad" data-pad="11" tabindex="0" role="button" aria-label="PoB slot 11: EMPTY">
+            <rect x="246" y="142" width="64" height="54" rx="6"/>
+            <text x="278" y="165" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">11</text>
+            <text x="278" y="183" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+          <g class="die-pad" data-pad="12" tabindex="0" role="button" aria-label="PoB slot 12: EMPTY">
+            <rect x="320" y="142" width="64" height="54" rx="6"/>
+            <text x="352" y="165" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">12</text>
+            <text x="352" y="183" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+          <g class="die-pad" data-pad="13" tabindex="0" role="button" aria-label="PoB slot 13: EMPTY">
+            <rect x="394" y="142" width="64" height="54" rx="6"/>
+            <text x="426" y="165" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">13</text>
+            <text x="426" y="183" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+          <g class="die-pad" data-pad="14" tabindex="0" role="button" aria-label="PoB slot 14: EMPTY">
+            <rect x="468" y="142" width="64" height="54" rx="6"/>
+            <text x="500" y="165" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="JetBrains Mono, monospace">14</text>
+            <text x="500" y="183" text-anchor="middle" fill="currentColor" fill-opacity="0.6" stroke="none" font-size="10" font-family="Plus Jakarta Sans, sans-serif">EMPTY</text>
+          </g>
+        </svg>
+
+        <article class="panel" id="die-pad-detail" aria-live="polite">
+          <div class="panel-head">
+            <h3>Slot 01: EMPTY</h3>
+            <span class="badge badge-unverified">0 / 14 lit</span>
+          </div>
+          <p>Live Proof-of-Build index on foundation.tapeout.net shows EMPTY SLOTS as of 2026-12-10 13:07 Dhaka. Five gates are required to light this slot:</p>
+          <ol>
+            <li>Public GitHub repository plus pinned 40-char commit SHA.</li>
+            <li>Built artifact plus 64-char SHA-256 hash.</li>
+            <li>GitHub Actions SLSA and actions/attest workflow.</li>
+            <li>Sigstore signed attestation in Rekor log.</li>
+            <li>Independent human reviewer reproduction check.</li>
+          </ol>
+          <div><a class="btn-secondary btn-sm" href="./registry/">Open PoB registry</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="nand-lab" aria-labelledby="nand-heading">
+      <div class="section-head">
+        <h2 id="nand-heading" data-i18n="nand.title">How NAND gates work in TapeTrust</h2>
+        <p data-i18n="nand.sub">A NAND gate outputs 0 only when both inputs are 1. Flip inputs or flip one gate in a netlist to see how Proof-of-Build hashes react.</p>
+      </div>
+
+      <p>A NAND gate (NOT-AND) outputs 0 only when BOTH inputs are 1, and outputs 1 in every other case. Because every logic gate and CPU (including TapeOut’s Behemoth processor model) can be built from NAND gates alone, NAND is the universal building block of digital chips.</p>
+
+      <div class="nand-grid section">
+        <div class="nand-stage">
+          <svg id="nand-svg" class="nand-svg" viewBox="0 0 420 180" role="img" aria-label="IEEE standard NAND logic gate">
+            <path id="nand-wire-a" class="nand-wire-low" d="M 40 60 H 140"/>
+            <path id="nand-wire-b" class="nand-wire-low" d="M 40 120 H 140"/>
+            <path d="M 140 32 H 210 A 58 58 0 0 1 210 148 H 140 Z" fill="var(--surface-raised)" stroke="var(--text)" stroke-width="2.5"/>
+            <circle cx="280" cy="90" r="10" fill="var(--bg)" stroke="var(--text)" stroke-width="2.5"/>
+            <path id="nand-wire-q" class="nand-wire-high" d="M 290 90 H 370"/>
+            <text id="nand-label-a" x="20" y="65" fill="var(--text)" font-size="13" font-family="JetBrains Mono, monospace">A=0</text>
+            <text id="nand-label-b" x="20" y="125" fill="var(--text)" font-size="13" font-family="JetBrains Mono, monospace">B=0</text>
+            <text x="195" y="95" text-anchor="middle" fill="var(--text)" font-size="13" font-family="JetBrains Mono, monospace">NAND</text>
+            <text id="nand-label-q" x="376" y="95" fill="var(--ok)" font-size="13" font-family="JetBrains Mono, monospace">Q=1</text>
+          </svg>
+
+          <div class="nand-controls">
+            <button type="button" id="nand-input-a" class="nand-toggle" aria-pressed="false">Input A: CI rebuild (0)</button>
+            <button type="button" id="nand-input-b" class="nand-toggle" aria-pressed="false">Input B: Human check (0)</button>
+            <label for="nand-mode" class="sr-only">NAND demonstration mode</label>
+            <select id="nand-mode" class="select">
+              <option value="pob">PoB Verification Gate (NAND)</option>
+              <option value="universal">Universal Gate Demo (NOT / AND from NAND)</option>
+            </select>
+          </div>
+
+          <p id="nand-status-text" aria-live="polite">Output Q = 1: at least one proof gate is missing, so TapeTrust keeps the PoB slot unlit.</p>
+        </div>
+
+        <div class="panel">
+          <h3>NAND Truth Table</h3>
+          <table class="nand-truth-table" aria-label="NAND gate truth table">
+            <thead>
+              <tr>
+                <th>Input A</th>
+                <th>Input B</th>
+                <th>Output Q</th>
+                <th>PoB state</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="nand-truth-row is-current" data-a="0" data-b="0">
+                <td class="num">0</td>
+                <td class="num">0</td>
+                <td class="num">1</td>
+                <td>Slot stays unlit</td>
+              </tr>
+              <tr class="nand-truth-row" data-a="0" data-b="1">
+                <td class="num">0</td>
+                <td class="num">1</td>
+                <td class="num">1</td>
+                <td>Slot stays unlit</td>
+              </tr>
+              <tr class="nand-truth-row" data-a="1" data-b="0">
+                <td class="num">1</td>
+                <td class="num">0</td>
+                <td class="num">1</td>
+                <td>Slot stays unlit</td>
+              </tr>
+              <tr class="nand-truth-row" data-a="1" data-b="1">
+                <td class="num">1</td>
+                <td class="num">1</td>
+                <td class="num">0</td>
+                <td>Both gates passed</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="nand-hash-box">
+            <div class="panel-head">
+              <h3>1-Gate Flip Hash Demo</h3>
+              <button type="button" id="nand-hash-demo" class="btn-secondary btn-sm">Flip 1 gate in netlist</button>
+            </div>
+            <p id="nand-hash-netlist" class="mono">Netlist v1: nand u14(n3, n7, out_q);</p>
+            <p id="nand-hash-digest" class="addr">SHA-256: c28b125a9737a9acbfad6e82b8c00466bf839ddf2a2472cf371ee9ba5e31200c</p>
+            <p class="field-hint">Flipping one wire in one NAND gate changes the entire SHA-256 artifact hash (Proof-of-Build section 6.1), whereas copying a circuit leaves the hash identical.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="alerts-heading">
+      <div class="section-head">
+        <h2 id="alerts-heading">Latest Verified Alerts</h2>
+        <p>Every check links to primary RPC, GitHub API, GoPlus, or Foundation snapshots from 2026-12-10.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Scope</th>
+              <th>Status</th>
+              <th>Verified finding</th>
+              <th>Checked</th>
+              <th>Inspect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>BEM Contract</td>
+              <td><span class="badge badge-warn">Contradicted cap</span></td>
+              <td>No owner is true, but minting has no cap check; 21M mint simulates cleanly against 691,461.21 BEM supply.</td>
+              <td class="num">2026-12-10</td>
+              <td><a href="./contract/">Contract analysis</a></td>
+            </tr>
+            <tr>
+              <td>Clone Watch</td>
+              <td><span class="badge badge-warn">10 BSC, 7+ Solana</span></td>
+              <td>Three BEM, three TapeOut, and four Behemoth BSC clones plus Solana listings; no evidence of scam found.</td>
+              <td class="num">2026-12-10</td>
+              <td><a href="./clones/">Clone registry</a></td>
+            </tr>
+            <tr>
+              <td>Radar Duplicates</td>
+              <td><span class="badge badge-warn">4 proven pairs</span></td>
+              <td>Byte-identical or near-identical repos report fork: false; KAMEVETRICS/opengate returns GitHub 404.</td>
+              <td class="num">2026-12-10</td>
+              <td><a href="./radar/">Duplicate audit</a></td>
+            </tr>
+            <tr>
+              <td>Foundation Grants</td>
+              <td><span class="badge badge-revoked">Docs missing</span></td>
+              <td>grants.json is empty ahead of 2026-12-11; multisig holds 3,660.92 BEM; Charter, policy, and signers unpublished.</td>
+              <td class="num">2026-12-10</td>
+              <td><a href="./foundation/">Foundation audit</a></td>
+            </tr>
+            <tr>
+              <td>PoB Registry</td>
+              <td><span class="badge badge-demo">0 / 14 live</span></td>
+              <td>All 14 official slots read EMPTY; three seeded examples (TapeKit, Xaverus, awesome-tapeout) are DEMO only.</td>
+              <td class="num">2026-12-10</td>
+              <td><a href="./registry/">PoB registry</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="quick-paths-heading">
+      <div class="section-head">
+        <h2 id="quick-paths-heading">Verification Paths</h2>
+        <p>Start with the evidence ledger that matches your question.</p>
+      </div>
+
+      <div class="panel-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Five Core Verification Problems</h3>
+            <span class="badge badge-unverified">Dossier summary</span>
+          </div>
+          <p>Review the five verified or contradicted claims across PoB slots, the 21M supply constant, clone tokens, Radar copies, and Foundation disclosures.</p>
+          <div><a class="btn-secondary btn-sm" href="./why/">Read the five problems</a></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Proof Types, Rules, and Open Questions</h3>
+            <span class="badge badge-unverified">Methodology</span>
+          </div>
+          <p>Compare commit, artifact, container, and reproducible-build proofs alongside Gitcoin, Filecoin, ETHGlobal, Sigstore, and ten open questions.</p>
+          <div><a class="btn-secondary btn-sm" href="./method/">Read methodology</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p data-i18n="footer.disclaimer">TapeTrust is an independent community verification tool, not an official TapeOut product. Snapshot data verified on 2026-12-09 and 2026-12-10.</p>
+        <p>
+          <span data-i18n="footer.apiLabel">JSON feeds:</span>
+          <a href="./api/registry.json">/api/registry</a>
+          <a href="./api/clones.json">/api/clones</a>
+          <a href="./api/contract.json">/api/contract</a>
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="./registry/" data-i18n="nav.registry">Registry</a>
+        <a href="./contract/" data-i18n="nav.contract">Contract</a>
+        <a href="./clones/" data-i18n="nav.clones">Clones</a>
+        <a href="./radar/" data-i18n="nav.radar">Radar</a>
+        <a href="./foundation/" data-i18n="nav.foundation">Foundation</a>
+        <a href="./why/" data-i18n="nav.why">Why</a>
+        <a href="./method/" data-i18n="nav.method">Method</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/search.js"></script>
+</body>
+</html>

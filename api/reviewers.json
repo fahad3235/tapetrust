@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.1",
+  "updatedAtUtc": "2026-12-10T00:00:00.000Z",
+  "status": "Recruiting independent reviewers",
+  "policyDocument": "REVIEWERS.md",
+  "recusalRule": "Reviewers must recuse themselves on any own, co-authored, or affiliated submission.",
+  "maintainer": {
+    "handle": "fahad3235",
+    "githubUrl": "https://github.com/fahad3235",
+    "role": "Maintainer",
+    "recusedOnOwnSubmissions": true,
+    "note": "Initial repository maintainer; recused on own submissions."
+  },
+  "independentReviewers": [],
+  "openForApplications": true,
+  "applyVia": "Pull request updating api/reviewers.json per REVIEWERS.md"
+}

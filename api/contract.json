@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.1",
+  "refreshedAtUtc": "2026-12-10T11:51:36.759Z",
+  "snapshotLabel": "2026-12-10 13:11 Dhaka (+06)",
+  "verdict": "\"No owner\" is TRUE. \"Permanently sealed\" as a supply guarantee is FALSE. The token has no owner and cannot be upgraded — but minting has no cap check, so the 21M figure is a display constant, not an enforced limit.",
+  "bemToken": {
+    "address": "0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a",
+    "chain": "BSC (BNB Smart Chain)",
+    "name": "BEM",
+    "symbol": "BEM",
+    "decimals": 8,
+    "totalSupply": "692710.62",
+    "totalSupplyBlock": 138525598,
+    "supplyDelta6h": "+1,220",
+    "maxSupply": "21000000",
+    "remainingSupply": "20308538.998",
+    "ownerExists": false,
+    "isProxy": false,
+    "capEnforced": false,
+    "minter": "0x7e2e0dc66a3bd9103e69b766afa62d9f7b697b46",
+    "priceCoinGecko": 6.74,
+    "price7dMedian": 6.8,
+    "price7dMin": 6.19,
+    "price7dMax": 7.93,
+    "priceDexScreener": 6.41,
+    "deepestPoolLiquidityUsd": 95043,
+    "holders": 16963
+  },
+  "bemMinter": {
+    "address": "0x7e2e0dc66a3bd9103e69b766afa62d9f7b697b46",
+    "implementation": "0xa3dbe873da37cd4e4a13c7cef23a7db6ca60f898",
+    "isProxy": true,
+    "owner": "0x0000000000000000000000000000000000000000",
+    "isSealed": true,
+    "tasksFrozen": true,
+    "paused": false,
+    "totalMined": "691461.21",
+    "currentRateRaw": "8333333",
+    "startTimeIso": "2026-08-03 06:06:12 +06",
+    "creator": "0x571d447f4f24688ec35ccf07f1d6993655f6af15",
+    "creatorPrivilegedCallsRevert": true
+  },
+  "factoryNote": {
+    "title": "Mining Factory / TapeHub 3/5 multisig admission",
+    "source": "tapeout.net footer",
+    "multisig": "0x04B649076a11819EF7AdA36e02DD55e0923550Ee",
+    "threshold": "3 / 5",
+    "summary": "The tapeout.net footer states the Mining Factory / TapeHub contract is upgradeable under a 3/5 multisig. That factory contract is separate from the canonical BEM token (0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a), which has no owner and is not a proxy."
+  },
+  "goPlus": {
+    "is_open_source": "1",
+    "is_proxy": "0",
+    "is_mintable": "1",
+    "can_take_back_ownership": "0",
+    "hidden_owner": "0",
+    "selfdestruct": "0",
+    "transfer_pausable": "0",
+    "is_honeypot": "0",
+    "cannot_buy": "0",
+    "cannot_sell_all": "0",
+    "is_blacklisted": "0",
+    "is_whitelisted": "0",
+    "is_anti_whale": "0",
+    "transfer_tax": "0",
+    "buy_tax": "0",
+    "sell_tax": "0",
+    "honeypot_with_same_creator": "0",
+    "is_in_dex": "1",
+    "holder_count": "16963",
+    "lp_holder_count": "5",
+    "creator_address": "0x571d447f4f24688ec35ccf07f1d6993655f6af15",
+    "creator_balance": "4679.02600302",
+    "owner_address_present": false
+  },
+  "refreshStatus": {
+    "refreshedAtUtc": "2026-12-10T11:51:36.759Z",
+    "bscRpc": {
+      "ok": true,
+      "source": "https://bsc-dataseed.binance.org",
+      "error": null
+    },
+    "goPlus": {
+      "ok": true,
+      "error": null
+    },
+    "dexScreener": {
+      "ok": true,
+      "error": null
+    },
+    "dexWatchScan": {
+      "ok": true,
+      "queries": [
+        "BEM",
+        "TapeOut",
+        "CUBE",
+        "Behemoth"
+      ],
+      "candidateCount": 11,
+      "errors": [
+        "TapeOut: No DEX pairs returned."
+      ]
+    },
+    "foundationGrants": {
+      "ok": true,
+      "url": "https://tapeout.foundation/data/grants.json",
+      "error": null
+    },
+    "foundationPob": {
+      "ok": true,
+      "url": "https://tapeout.foundation/data/pob/index.json",
+      "error": null
+    },
+    "alerts": {
+      "sent": [],
+      "skipped": "no-webhook-configured",
+      "errors": []
+    }
+  }
+}

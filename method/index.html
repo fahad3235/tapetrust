@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verification Method - TapeTrust</title>
+  <meta name="description" content="TapeTrust verification matrix across 5 proof types, 3-layer reviewer model, evidence rules, ecosystem comparisons, pre-launch name check, and 10 open questions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M8 1.75 13.25 4v3.75c0 3.25-2.2 5.75-5.25 6.5-3.05-.75-5.25-3.25-5.25-6.5V4L8 1.75Z"/><path d="M5.75 8.1 7.25 9.6l3-3.1"/></svg>
+        <span>TapeTrust</span>
+      </a>
+      <button id="lang-toggle" class="btn-secondary btn-sm lang-btn" type="button">中文 / EN</button>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M2.5 4.25h11"/><path d="M2.5 8h11"/><path d="M2.5 11.75h11"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav id="primary-nav" class="nav-list" aria-label="Primary">
+        <a class="nav-link" href="../registry/" data-i18n="nav.registry">Registry</a>
+        <a class="nav-link" href="../contract/" data-i18n="nav.contract">Contract</a>
+        <a class="nav-link" href="../clones/" data-i18n="nav.clones">Clones</a>
+        <a class="nav-link" href="../radar/" data-i18n="nav.radar">Radar</a>
+        <a class="nav-link" href="../foundation/" data-i18n="nav.foundation">Foundation</a>
+        <a class="nav-link" href="../why/" data-i18n="nav.why">Why</a>
+        <a class="nav-link" href="../method/" aria-current="page" data-i18n="nav.method">Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="page-head">
+      <h1 data-i18n="method.title">Verification Method</h1>
+      <p data-i18n="method.sub">How TapeTrust evaluates cryptographic proofs, who runs checks, strict evidence rules, ecosystem benchmarks, pre-launch name check, and the 10 open questions.</p>
+    </section>
+
+    <section class="section" aria-labelledby="proof-types-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="proof-types-heading">Proof types matrix</h2>
+          <p>What each artifact proof establishes, what it leaves unproven, and how easily it can be forged.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Proof type</th>
+              <th>What it proves</th>
+              <th>What it does not prove</th>
+              <th>Fake difficulty</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GitHub commit hash (pinned SHA)</td>
+              <td>Code existed at time by GitHub identity</td>
+              <td>Code works, originality, or mapping to circuit</td>
+              <td>Authorship easy to fake; hash history hard once published</td>
+            </tr>
+            <tr>
+              <td>Circuit / GDS file hash (SHA-256)</td>
+              <td>Exact artifact existed</td>
+              <td>Correctness, honest test vectors, or authorship</td>
+              <td>Trivial to copy or tweak one gate</td>
+            </tr>
+            <tr>
+              <td>TAP container hash (.tape)</td>
+              <td>Deployable artifact binds to manifest</td>
+              <td>Safety, functionality, or originality</td>
+              <td>Copy/paste is free; needs build step</td>
+            </tr>
+            <tr>
+              <td>Reproducible build (CI rebuild matches hash)</td>
+              <td>Artifact came from claimed source</td>
+              <td>Source originality</td>
+              <td>Hard if build is deterministic and rebuilder is independent (SLSA model)</td>
+            </tr>
+            <tr>
+              <td>Signed attestation (EIP-191 / EAS / Sigstore)</td>
+              <td>Key/identity endorsed artifact at time; revocable</td>
+              <td>Claims are true</td>
+              <td>Hard to fake someone else’s signature; easy to sign a lie</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="method-nand-section" class="section" aria-labelledby="method-nand-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="method-nand-heading">NAND gate logic in this project</h2>
+          <p>Why universal digital logic explains both circuit hash proofs and BEM’s unguarded mint check.</p>
+        </div>
+        <a class="btn-secondary btn-sm" href="../#nand-lab">Open interactive NAND Gate Lab</a>
+      </div>
+      <div class="panel-grid-3">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Silicon &amp; circuit Proof-of-Build</h3>
+            <span class="badge badge-unverified">Integrity vs authorship</span>
+          </div>
+          <p>Flipping a single NAND gate inside a <code>.tape</code> circuit netlist changes every downstream bit of its SHA-256 hash. Copying a circuit unchanged yields the exact same hash, so a file hash alone proves integrity, not who authored the design.</p>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <h3>BEM 21M mint gate</h3>
+            <span class="badge badge-warn">Single-input check</span>
+          </div>
+          <p>On the canonical BEM token, <code>mint()</code> acts like a single-input gate testing only <code>msg.sender == minter</code>. No second input checks <code>totalSupply + amount &lt;= 21,000,000</code>, so the 21M figure remains an unenforced display constant.</p>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Universal chip building block</h3>
+            <span class="badge badge-verified">NOT, AND, OR from NAND</span>
+          </div>
+          <p>Every digital circuit, including TapeOut’s Behemoth processor model, can be built from NAND gates alone: tying both inputs makes NOT, inverting a NAND output makes AND, and inverting its inputs makes OR. Test this live in the <a href="../#nand-lab">NAND Gate Lab</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="who-verifies-heading">
+      <div class="section-head">
+        <h2 id="who-verifies-heading">Who verifies (3-layer check)</h2>
+        <p>No single automated signal grants Proof-of-Build status. Automated provenance, human review, and public logs work together.</p>
+      </div>
+      <div class="panel-grid-3">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>1. CI provenance</h3>
+            <span class="badge badge-verified">Automated</span>
+          </div>
+          <p>GitHub Actions builds the pinned commit, computes SHA-256 digests for artifacts, and generates a keyless OIDC Sigstore / SLSA attestation via actions/attest.</p>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <h3>2. Human review</h3>
+            <span class="badge badge-demo">Independent</span>
+          </div>
+          <p>An independent reviewer checks non-fork originality, licence presence, build reproducibility, and real execution against claimed scope.</p>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <h3>3. On-chain and log anchor</h3>
+            <span class="badge badge-unverified">Public record</span>
+          </div>
+          <p>Commit SHA, artifact hash, Rekor transparency log index, and EIP-191 / EAS attestation anchor the record publicly with 12-month expiry and challenge window.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="evidence-rules-heading">
+      <div class="section-head">
+        <h2 id="evidence-rules-heading">Evidence rules</h2>
+        <p>Hard reporting rules applied across every TapeTrust page.</p>
+      </div>
+      <div class="panel">
+        <ul>
+          <li><strong>Primary sources only:</strong> Every number, address, block height, and HTTP status comes from direct BSC JSON-RPC calls, GoPlus API, DexScreener API, CoinGecko, GitHub REST API, or fetched TapeOut JSON/HTML endpoints.</li>
+          <li><strong>Explicit uncertainty:</strong> Unverified items are labeled UNKNOWN. Contradicted marketing statements are labeled CONTRADICTED with exact counter-evidence.</li>
+          <li><strong>No unproven fraud claims:</strong> Copy tokens are listed with raw security flags and liquidity data alongside explicit non-accusatory wording (“No evidence of scam found”).</li>
+          <li><strong>Demo separation:</strong> Live TapeOut PoB status is 0 / 14. Seeded example projects are always marked DEMO and never counted as live slots.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ecosystem-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="ecosystem-heading">Ecosystem comparisons</h2>
+          <p>Established verification mechanisms used by open-source ecosystems and hackathons, with primary source references.</p>
+        </div>
+      </div>
+      <div class="panel-grid">
+        <article class="panel">
+          <h3>Gitcoin Passport / Grants</h3>
+          <p>Verifies people plus OSS activity thresholds before human review and a 5-day challenge window.</p>
+          <ul>
+            <li><a href="https://onchainatlas.org/gitcoin-passport/history/" target="_blank" rel="noopener noreferrer">Onchain Atlas: Gitcoin Passport history</a></li>
+            <li><a href="https://gov.gitcoin.co/t/gitcoin-grants-22-gg22-oss-eligibility-criteria/19363" target="_blank" rel="noopener noreferrer">Gitcoin Governance: GG22 OSS eligibility criteria</a></li>
+            <li><a href="https://github.com/gitcoinco/gitcoin_co_30/issues/42" target="_blank" rel="noopener noreferrer">GitHub: gitcoinco/gitcoin_co_30 issue 42</a></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3>Filecoin PoRep / PoSt</h3>
+          <p>Verifies continuous storage via random challenge-response proofs.</p>
+          <ul>
+            <li><a href="https://filecoin.io/blog/filecoin-features-verifiable-storage" target="_blank" rel="noopener noreferrer">Filecoin Blog: Verifiable storage</a></li>
+            <li><a href="https://spark.money/glossary/proof-of-storage" target="_blank" rel="noopener noreferrer">Spark: Proof of Storage glossary</a></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3>ETHGlobal hackathons</h3>
+          <p>Verifies via repo commit history, 2-4 minute live demo, and repo-reading judges.</p>
+          <ul>
+            <li><a href="https://wf-origin.0g.ai/blog/ethglobal-lisbon-2026-recap" target="_blank" rel="noopener noreferrer">0G Blog: ETHGlobal Lisbon 2026 recap</a></li>
+            <li><a href="https://github.com/grmkris/froggy-ethonline2026/blob/HEAD/docs/research/dim-hackathon_meta_FABLE51.md" target="_blank" rel="noopener noreferrer">GitHub: ETHOnline 2026 hackathon meta research</a></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3>Sigstore / SLSA / OpenSSF Scorecard</h3>
+          <p>Keyless OIDC signing, Rekor transparency log, build provenance, and ~20 automated repo checks; free via GitHub Artifact Attestations.</p>
+          <ul>
+            <li><a href="https://cybersnowden.com/ai-software-supply-chain-security-tools/" target="_blank" rel="noopener noreferrer">CyberSnowden: Supply chain security tools</a></li>
+            <li><a href="https://softwaresecurity.com/domains/supply-chain/dependencies/project-health-and-intake/" target="_blank" rel="noopener noreferrer">SoftwareSecurity: Project health and intake</a></li>
+            <li><a href="https://attested-delivery.github.io/docs/specifications/github-native-attested-quality-gates/" target="_blank" rel="noopener noreferrer">Attested Delivery: GitHub-native quality gates</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="name-check-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="name-check-heading">Pre-Launch Name Check</h2>
+          <p>Verified against the GitHub API on 2026-12-10 before adopting the TapeTrust project name.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Candidate or surface</th>
+              <th>Checked date</th>
+              <th>Observed status</th>
+              <th>Operational rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TapeTrust (GitHub repositories)</td>
+              <td class="num">2026-12-10</td>
+              <td><span class="badge badge-verified">0 GitHub repos</span></td>
+              <td>Zero conflicting repositories found on GitHub search.</td>
+            </tr>
+            <tr>
+              <td>TapeTrust (GitHub user / org handle)</td>
+              <td class="num">2026-12-10</td>
+              <td><span class="badge badge-verified">HTTP 404 (available)</span></td>
+              <td>Handle available on GitHub at check time.</td>
+            </tr>
+            <tr>
+              <td>TapeTrust (X handle and domain)</td>
+              <td class="num">2026-12-10</td>
+              <td><span class="badge badge-warn">Manual check required</span></td>
+              <td>Manual check required before public launch.</td>
+            </tr>
+            <tr>
+              <td>TapeVerify</td>
+              <td class="num">2026-12-10</td>
+              <td><span class="badge badge-revoked">Taken</span></td>
+              <td>Taken; do not use.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="open-questions-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="open-questions-heading">10 Open Questions</h2>
+          <p>Unanswered factual items requiring primary evidence from TapeOut contracts, multisig signers, or published Foundation records.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="questions-filter-bar" role="group" aria-label="Filter open questions by tracking status" style="margin-bottom: var(--sp-4);">
+        <button class="filter-btn btn-sm is-active" type="button" data-question-filter="all" aria-pressed="true">All (10)</button>
+        <button class="filter-btn btn-sm" type="button" data-question-filter="open" aria-pressed="false">Open (6)</button>
+        <button class="filter-btn btn-sm" type="button" data-question-filter="tracked" aria-pressed="false">Tracked (4)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="open-questions-table">
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Question</th>
+              <th>Status</th>
+              <th>Primary-source tracking</th>
+            </tr>
+          </thead>
+          <tbody id="open-questions-tbody">
+            <tr data-question-status="open">
+              <td class="num">1</td>
+              <td>When was minter seal() called, and who was the original owner before 0x0?</td>
+              <td><span class="badge badge-unknown">Open</span></td>
+              <td>BSC trace on minter 0x7e2e0dc66a3bd9103e69b766afa62d9f7b697b46</td>
+            </tr>
+            <tr data-question-status="open">
+              <td class="num">2</td>
+              <td>What do the minter implementation’s ~90 mining functions allow beyond the assumed issuance pace?</td>
+              <td><span class="badge badge-unknown">Open</span></td>
+              <td>Implementation 0xa3dbe873da37cd4e4a13c7cef23a7db6ca60f898 bytecode / ABI</td>
+            </tr>
+            <tr data-question-status="tracked">
+              <td class="num">3</td>
+              <td>What is the X Layer multisig address? Only BSC is published despite the “BSC &amp; X Layer” claim.</td>
+              <td><span class="badge badge-warn">Tracked</span></td>
+              <td>foundation.tapeout.net treasury disclosures &amp; /foundation</td>
+            </tr>
+            <tr data-question-status="open">
+              <td class="num">4</td>
+              <td>What does tapeout.foundation “FIG. 01 DIE MAP verified” mean, and what evidence backs it?</td>
+              <td><span class="badge badge-unknown">Open</span></td>
+              <td>tapeout.foundation hero copy &amp; static assets</td>
+            </tr>
+            <tr data-question-status="tracked">
+              <td class="num">5</td>
+              <td>Who are the 3/5 multisig signers? Promised by 11-07, 33 days overdue as of 2026-12-10.</td>
+              <td><span class="badge badge-warn">Tracked</span></td>
+              <td>Multisig 0x04B649076a11819EF7AdA36e02DD55e0923550Ee / Foundation docs</td>
+            </tr>
+            <tr data-question-status="tracked">
+              <td class="num">6</td>
+              <td>Where is the grants policy / Community Charter that grant applicants must attest to reading?</td>
+              <td><span class="badge badge-warn">Tracked</span></td>
+              <td>grant-application.txt §6 &amp; §9 / Foundation 404 endpoints</td>
+            </tr>
+            <tr data-question-status="open">
+              <td class="num">7</td>
+              <td>Is there a community-vote phase for Accelerate, and where is it published?</td>
+              <td><span class="badge badge-unknown">Open</span></td>
+              <td>Accelerate 326.01 BEM pool / foundation.tapeout.net</td>
+            </tr>
+            <tr data-question-status="open">
+              <td class="num">8</td>
+              <td>What is the date of the LBank BEMUSDT perpetual contract delist notice?</td>
+              <td><span class="badge badge-unknown">Open</span></td>
+              <td>LBank exchange announcements archive</td>
+            </tr>
+            <tr data-question-status="open">
+              <td class="num">9</td>
+              <td>Is $TAPEFOUR ecosystem-related or an unrelated meme using the name?</td>
+              <td><span class="badge badge-unknown">Open</span></td>
+              <td>Token contract, deployer trace, and official TapeOut channels</td>
+            </tr>
+            <tr data-question-status="tracked">
+              <td class="num">10</td>
+              <td>Will grants.json populate on the promised 2026-12-11 listing date?</td>
+              <td><span class="badge badge-warn">Tracked</span></td>
+              <td>Live poll on tapeout.foundation/data/grants.json via /foundation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p data-i18n="footer.disclaimer">TapeTrust is an independent community verification tool, not an official TapeOut product. Snapshot data verified on 2026-12-09 and 2026-12-10.</p>
+        <p>Data snapshot dates: 2026-12-10 on-chain, GoPlus, and Foundation checks; 2026-12-09 baseline audit; 2026-12-07T08:30Z Radar snapshot.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../registry/" data-i18n="nav.registry">Registry</a>
+        <a href="../contract/" data-i18n="nav.contract">Contract</a>
+        <a href="../clones/" data-i18n="nav.clones">Clones</a>
+        <a href="../radar/" data-i18n="nav.radar">Radar</a>
+        <a href="../foundation/" data-i18n="nav.foundation">Foundation</a>
+        <a href="../why/" data-i18n="nav.why">Why</a>
+        <a href="../method/" data-i18n="nav.method">Method</a>
+        <span data-i18n="footer.apiLabel">JSON feeds:</span>
+        <a href="../api/registry.json">/api/registry.json</a>
+        <a href="../api/clones.json">/api/clones.json</a>
+        <a href="../api/contract.json">/api/contract.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/tools.js"></script>
+</body>
+</html>

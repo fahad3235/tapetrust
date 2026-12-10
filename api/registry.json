@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.1",
+  "refreshedAtUtc": "2026-12-10T11:51:36.759Z",
+  "snapshotLabel": "2026-12-10 13:11 Dhaka (+06)",
+  "livePobSlots": {
+    "filled": 0,
+    "total": 14,
+    "statusLabel": "EMPTY SLOTS, WAITING FOR THE FIRST VERIFIED WORK",
+    "snapshotTime": "2026-12-10T11:51:36.759Z",
+    "blocks": []
+  },
+  "grants": {
+    "count": 0,
+    "due": "2026-12-11",
+    "items": []
+  },
+  "multisig": {
+    "address": "0x04B649076a11819EF7AdA36e02DD55e0923550Ee",
+    "threshold": "3 / 5 (BSC and X Layer claimed; X Layer address unpublished)",
+    "balanceBem": 3660.92,
+    "checked": "2026-12-10T11:51:36.759Z"
+  },
+  "demoNotice": "Live Proof-of-Build slots are 0 / 14. The entries and builder profiles below are DEMO examples only.",
+  "demoEntries": [
+    {
+      "id": "demo-tapekit",
+      "name": "TapeKit",
+      "repo": "TapeOutProtocol/TapeKit",
+      "url": "https://github.com/TapeOutProtocol/TapeKit",
+      "builder": "TapeOutProtocol (25 commits; TheCYPER 2, jeffwang996 1)",
+      "commit": "demo-example",
+      "verifiedDate": "2026-11-23",
+      "expiryDate": "2027-11-23",
+      "demo": true,
+      "status": "DEMO",
+      "note": "28 commits 2026-09-13 to 2026-11-23; official browser kernel; PoB slot DEMO only (live PoB is 0/14)"
+    },
+    {
+      "id": "demo-xaverus",
+      "name": "Xaverus",
+      "repo": "wadezigh96/Xaverus",
+      "url": "https://github.com/wadezigh96/Xaverus",
+      "builder": "wadezigh96 (90 commits first API page)",
+      "commit": "demo-example",
+      "verifiedDate": "2026-12-07",
+      "expiryDate": "2027-12-07",
+      "demo": true,
+      "status": "DEMO",
+      "note": "2026-09-20 to 2026-12-07; Safe Agent Passport; PoB slot DEMO only (live PoB is 0/14)"
+    },
+    {
+      "id": "demo-awesome-tapeout",
+      "name": "awesome-tapeout",
+      "repo": "spongemochi/awesome-tapeout",
+      "url": "https://github.com/spongemochi/awesome-tapeout",
+      "builder": "spongemochi (16 commits)",
+      "commit": "demo-example",
+      "verifiedDate": "2026-01-02",
+      "expiryDate": "2027-01-02",
+      "demo": true,
+      "status": "DEMO",
+      "note": "2026-12-03 to 2026-12-09 (API created 2026-12-05T07:07Z); 23 days from 2026-12-10 in demo expiry queue; PoB slot DEMO only (live PoB is 0/14)"
+    }
+  ],
+  "demoBuilderProfiles": [
+    {
+      "handle": "TapeOutProtocol",
+      "githubUrl": "https://github.com/TapeOutProtocol",
+      "primaryRepo": "TapeOutProtocol/TapeKit",
+      "primaryRepoUrl": "https://github.com/TapeOutProtocol/TapeKit",
+      "commitsLabel": "25 commits by org (28 total; TheCYPER 2, jeffwang996 1)",
+      "demo": true,
+      "status": "DEMO",
+      "note": "Demo profile derived from TapeKit example; live PoB slots remain 0/14."
+    },
+    {
+      "handle": "wadezigh96",
+      "githubUrl": "https://github.com/wadezigh96",
+      "primaryRepo": "wadezigh96/Xaverus",
+      "primaryRepoUrl": "https://github.com/wadezigh96/Xaverus",
+      "commitsLabel": "90 commits (first API page)",
+      "demo": true,
+      "status": "DEMO",
+      "note": "Demo profile derived from Xaverus example; live PoB slots remain 0/14."
+    },
+    {
+      "handle": "spongemochi",
+      "githubUrl": "https://github.com/spongemochi",
+      "primaryRepo": "spongemochi/awesome-tapeout",
+      "primaryRepoUrl": "https://github.com/spongemochi/awesome-tapeout",
+      "commitsLabel": "16 commits",
+      "demo": true,
+      "status": "DEMO",
+      "note": "Demo profile derived from awesome-tapeout example; live PoB slots remain 0/14."
+    }
+  ],
+  "refreshStatus": {
+    "refreshedAtUtc": "2026-12-10T11:51:36.759Z",
+    "bscRpc": {
+      "ok": true,
+      "source": "https://bsc-dataseed.binance.org",
+      "error": null
+    },
+    "goPlus": {
+      "ok": true,
+      "error": null
+    },
+    "dexScreener": {
+      "ok": true,
+      "error": null
+    },
+    "dexWatchScan": {
+      "ok": true,
+      "queries": [
+        "BEM",
+        "TapeOut",
+        "CUBE",
+        "Behemoth"
+      ],
+      "candidateCount": 11,
+      "errors": [
+        "TapeOut: No DEX pairs returned."
+      ]
+    },
+    "foundationGrants": {
+      "ok": true,
+      "url": "https://tapeout.foundation/data/grants.json",
+      "error": null
+    },
+    "foundationPob": {
+      "ok": true,
+      "url": "https://tapeout.foundation/data/pob/index.json",
+      "error": null
+    },
+    "alerts": {
+      "sent": [],
+      "skipped": "no-webhook-configured",
+      "errors": []
+    }
+  }
+}

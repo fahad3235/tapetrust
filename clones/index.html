@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clone Watch - TapeTrust</title>
+  <meta name="description" content="Factual registry of 10 BSC copy tokens, Solana pump.fun listings, same-ticker non-clones, and live GoPlus plus DexScreener contract lookup.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M8 1.75 13.25 4v3.75c0 3.25-2.2 5.75-5.25 6.5-3.05-.75-5.25-3.25-5.25-6.5V4L8 1.75Z"/><path d="M5.75 8.1 7.25 9.6l3-3.1"/></svg>
+        <span>TapeTrust</span>
+      </a>
+      <button id="lang-toggle" class="btn-secondary btn-sm lang-btn" type="button">中文 / EN</button>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M2.5 4.25h11"/><path d="M2.5 8h11"/><path d="M2.5 11.75h11"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav id="primary-nav" class="nav-list" aria-label="Primary">
+        <a class="nav-link" href="../registry/" data-i18n="nav.registry">Registry</a>
+        <a class="nav-link" href="../contract/" data-i18n="nav.contract">Contract</a>
+        <a class="nav-link" href="../clones/" aria-current="page" data-i18n="nav.clones">Clones</a>
+        <a class="nav-link" href="../radar/" data-i18n="nav.radar">Radar</a>
+        <a class="nav-link" href="../foundation/" data-i18n="nav.foundation">Foundation</a>
+        <a class="nav-link" href="../why/" data-i18n="nav.why">Why</a>
+        <a class="nav-link" href="../method/" data-i18n="nav.method">Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="page-head">
+      <h1 data-i18n="clones.title">Clone Watch</h1>
+      <p data-i18n="clones.sub">Factual record of 10 BSC tokens sharing BEM, TapeOut, or Behemoth names, plus Solana pump.fun listings and live contract checks. No evidence of scam found on any listed contract.</p>
+    </section>
+
+    <section class="section" aria-label="Canonical BEM contract notice">
+      <div class="alert-bar alert-bar-ok">
+        <div>
+          <strong>Canonical Real BEM Contract (BSC)</strong>
+          <div class="addr">0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a</div>
+        </div>
+        <div class="live-status">
+          <span class="num">$6.78 DexScreener</span>
+          <span>,</span>
+          <span class="num">~16,956 holders</span>
+          <span>,</span>
+          <span>checked 2026-12-10</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="check-contract-heading">
+      <div class="section-head">
+        <h2 id="check-contract-heading">Check a contract</h2>
+        <p>Queries GoPlus Token Security (BSC chain 56) and DexScreener live, plus local clone records.</p>
+      </div>
+      <div class="panel">
+        <form id="clone-check-form" class="search-form" novalidate>
+          <label class="sr-only" for="clone-check-input">Contract address or token name</label>
+          <input id="clone-check-input" class="search-input mono" type="text" placeholder="Paste a 0x BSC address, Solana address, or ticker (example: 0x46fca5e03a602acb5d8e9201c2d0060feee26d53)">
+          <button class="btn-primary" type="submit">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.25 3.25"/></svg>
+            <span data-i18n="common.search">Check contract</span>
+          </button>
+        </form>
+        <div class="btn-row">
+          <button class="btn-secondary btn-sm" type="button" data-quick-address="0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a">Real BEM</button>
+          <button class="btn-secondary btn-sm" type="button" data-quick-address="0x46fca5e03a602acb5d8e9201c2d0060feee26d53">Sample B2</button>
+          <button class="btn-secondary btn-sm" type="button" data-quick-address="0x3142892d1ae4b98eaf9e0471445f5474be0e7777">Sample T3</button>
+          <button class="btn-secondary btn-sm" type="button" data-quick-address="0x4E8fc9E5a6D2b9C6e7ca8b923661CA4E78087777">Sample H1</button>
+        </div>
+        <div id="clone-check-result" class="result-list" aria-live="polite">
+          <p class="field-hint">Live browser queries require direct network access to api.gopluslabs.io and api.dexscreener.com. If a network request fails or is blocked offline, local snapshot records from 2026-12-10 remain shown below.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="bsc-clones-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="bsc-clones-heading">10 BSC copy tokens (2026-12-10 snapshot)</h2>
+          <p>Deployer 0x8dbef7eee8c691dc802f8e563112eb3adcbb5b23 deployed both T3 and H1. That shared deployer is recorded as a factual link, not an accusation. No evidence of scam found.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="clone-filter-bar" role="group" aria-label="Filter BSC clones" style="margin-bottom: var(--sp-4);">
+        <button class="filter-btn btn-sm is-active" type="button" data-clone-filter="all" aria-pressed="true">All (10)</button>
+        <button class="filter-btn btn-sm" type="button" data-clone-filter="BEM" aria-pressed="false">BEM (3)</button>
+        <button class="filter-btn btn-sm" type="button" data-clone-filter="TapeOut" aria-pressed="false">TapeOut (3)</button>
+        <button class="filter-btn btn-sm" type="button" data-clone-filter="Behemoth" aria-pressed="false">Behemoth (4)</button>
+        <button class="filter-btn btn-sm" type="button" data-clone-filter="highlighted" aria-pressed="false">Highlighted (B2, T3, H1)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Contract</th>
+              <th>Venue and pair</th>
+              <th class="num">Liquidity</th>
+              <th class="num">Holders</th>
+              <th>Paired against</th>
+              <th>First seen</th>
+              <th>Deployer</th>
+              <th>Verbatim GoPlus and Dexonomics flags</th>
+              <th>Risk shape</th>
+            </tr>
+          </thead>
+          <tbody id="clones-tbody">
+            <tr data-clone-id="B1" data-clone-name="BEM" data-highlighted="false">
+              <td><span class="badge badge-unverified">B1 BEM</span></td>
+              <td class="addr">0x7a63a9ee97b98094b9c45071cbfb2dbac2e6ffff</td>
+              <td>Four.meme, BEM/BNB</td>
+              <td class="num">$3.6K ($0.000004462)</td>
+              <td class="num">2 (top 10 hold 100%)</td>
+              <td>BNB</td>
+              <td class="num">2026-10-07</td>
+              <td class="addr">unknown / four.meme</td>
+              <td>Dexonomics: Negligible liquidity, high rug risk, Grade F 40/100; GoPlus: is_honeypot: 0, is_mintable: 0, is_open_source: 1, owner <code>0x000…000</code>, launchpad four.meme, 99.9999% held by one contract wallet</td>
+              <td>Name/symbol copy, concentrated holder, No evidence of scam found</td>
+            </tr>
+            <tr data-clone-id="B2" data-clone-name="BEM" data-highlighted="true">
+              <td><span class="badge badge-warn">B2 BEM</span></td>
+              <td class="addr">0x46fca5e03a602acb5d8e9201c2d0060feee26d53</td>
+              <td>PancakeSwap V2, BEM/WBNB</td>
+              <td class="num">$14.5K ($6.26e-7)</td>
+              <td class="num">3</td>
+              <td>WBNB</td>
+              <td class="num">2026-09-14</td>
+              <td class="addr">0x1cf63a87e5a9f5b460e4a0d2869ed90721804329</td>
+              <td>Dexonomics Grade C 62/100; GoPlus: is_mintable: 1, is_open_source: 0, honeypot_with_same_creator: 1607, is_honeypot: absent (null), 24h: 3 buys, 0 sells</td>
+              <td>Mintable, unverified source, creator linked to 1,607 honeypots, No evidence of scam found</td>
+            </tr>
+            <tr data-clone-id="B3" data-clone-name="BEM" data-highlighted="false">
+              <td><span class="badge badge-unverified">B3 BEM</span></td>
+              <td class="addr">0x0c35c99a23b76056499708cfb24f31ce86f9ffff</td>
+              <td>PancakeSwap V2, BEM/ASTER</td>
+              <td class="num">$691 ($0.000001247)</td>
+              <td class="num">76-79 (top 10 hold 80.1%)</td>
+              <td>ASTER</td>
+              <td class="num">2026-10-13</td>
+              <td class="addr">unknown</td>
+              <td>Dexonomics Grade F 37/100, Negligible liquidity + Volume far exceeds liquidity (24h vol $17.4K ~25x pool, 318 buys / 565 sells); GoPlus: is_honeypot: 0, is_mintable: 0, buy tax 0.01, sell tax 0.0098</td>
+              <td>High volume-to-liquidity ratio, No evidence of scam found</td>
+            </tr>
+            <tr data-clone-id="T1" data-clone-name="TapeOut" data-highlighted="false">
+              <td><span class="badge badge-unverified">T1 TapeOut</span></td>
+              <td class="addr">0xb6b7f6d0589e6bb209f9c6b043beadf54cd74444</td>
+              <td>Four.meme, TapeOut/BNB</td>
+              <td class="num">$3.2K ($0.000004036)</td>
+              <td class="num">2 (top 10 hold 100%)</td>
+              <td>BNB</td>
+              <td class="num">2026-08-23</td>
+              <td class="addr">unknown / four.meme</td>
+              <td>Dexonomics Grade F 40/100; GoPlus: is_honeypot: 0, is_mintable: 0, owner <code>0x000…000</code>, launchpad four.meme</td>
+              <td>No official TapeOut fungible token exists; No evidence of scam found</td>
+            </tr>
+            <tr data-clone-id="T2" data-clone-name="TapeOut" data-highlighted="false">
+              <td><span class="badge badge-unverified">T2 TapeOut</span></td>
+              <td class="addr">0x02aa009647b72c275bd90e1e48245d8b1514ffff</td>
+              <td>Four.meme, TapeOut/BNB</td>
+              <td class="num">$3.4K ($0.000004212)</td>
+              <td class="num">2 (top 10 hold 100%)</td>
+              <td>BNB</td>
+              <td class="num">2026-09-13</td>
+              <td class="addr">unknown / four.meme</td>
+              <td>Dexonomics Grade F 40/100; GoPlus: is_honeypot: 0, is_mintable: 0, owner <code>0x000…000</code></td>
+              <td>Name copy, No evidence of scam found</td>
+            </tr>
+            <tr data-clone-id="T3" data-clone-name="TapeOut" data-highlighted="true">
+              <td><span class="badge badge-warn">T3 TapeOut</span></td>
+              <td class="addr">0x3142892d1ae4b98eaf9e0471445f5474be0e7777</td>
+              <td>Flap DEX, TapeOut / real BEM (main pool) + 2 tiny TapeOut/BNB pools</td>
+              <td class="num">$4,985.45 ($0.00000473)</td>
+              <td class="num">308</td>
+              <td>Real BEM (main pool)</td>
+              <td class="num">2026-09-09</td>
+              <td class="addr">0x8dbef7eee8c691dc802f8e563112eb3adcbb5b23</td>
+              <td>GoPlus: is_honeypot: 0, is_mintable: 0, buy tax 0, sell tax 0.0099, launchpad Flap; TokenGems 27/100; 24h vol $1.06</td>
+              <td>Largest TapeOut-named clone, paired against real BEM, same deployer as H1 (link, not accusation), No evidence of scam found</td>
+            </tr>
+            <tr data-clone-id="H1" data-clone-name="Behemoth" data-highlighted="true">
+              <td><span class="badge badge-warn">H1 Behemoth</span></td>
+              <td class="addr">0x4E8fc9E5a6D2b9C6e7ca8b923661CA4E78087777</td>
+              <td>PancakeSwap V2, Behemoth/WBNB</td>
+              <td class="num">$14,320.44</td>
+              <td class="num">4,093</td>
+              <td>WBNB</td>
+              <td>unknown</td>
+              <td class="addr">0x8dbef7eee8c691dc802f8e563112eb3adcbb5b23</td>
+              <td>GoPlus: is_honeypot: 0, is_mintable: 0; same deployer as T3</td>
+              <td>Biggest clone-adjacent token by liquidity and holders; official Behemoth processor is <code>0x1F5C…f12C</code> per bembsc.net; No evidence of scam found</td>
+            </tr>
+            <tr data-clone-id="H2" data-clone-name="Behemoth" data-highlighted="false">
+              <td><span class="badge badge-unknown">H2 Behemoth</span></td>
+              <td class="addr">0x732B1b123217F418a5be18580100A2209FD0234f</td>
+              <td>PancakeSwap V3, Behemoth/WBNB</td>
+              <td class="num">$6,216.21 TVL (price conflict $0.059 vs $0.000009018)</td>
+              <td>not returned</td>
+              <td>WBNB</td>
+              <td>unknown</td>
+              <td class="addr">unknown</td>
+              <td>GoPlus: no data returned; price conflict across aggregators</td>
+              <td>Unverified GoPlus data, No evidence of scam found</td>
+            </tr>
+            <tr data-clone-id="H3" data-clone-name="Behemoth" data-highlighted="false">
+              <td><span class="badge badge-unknown">H3 Behemoth</span></td>
+              <td class="addr">0x68E4AB10D8D5570b47eD261C15fc8457Da2d7777</td>
+              <td>PancakeSwap, Behemoth / real BEM</td>
+              <td class="num">$2,039 TVL</td>
+              <td>not returned</td>
+              <td>Real BEM</td>
+              <td>unknown</td>
+              <td class="addr">unknown</td>
+              <td>GoPlus: no data returned</td>
+              <td>Paired against real BEM, GoPlus no data, No evidence of scam found</td>
+            </tr>
+            <tr data-clone-id="H4" data-clone-name="Behemoth" data-highlighted="false">
+              <td><span class="badge badge-unknown">H4 Behemoth</span></td>
+              <td class="addr">0x1ebB4f5B00864F39050A1158D0E15aF9D1d7fFFF</td>
+              <td>PancakeSwap, Behemoth/ASTER</td>
+              <td class="num">$126.89</td>
+              <td>not returned</td>
+              <td>ASTER</td>
+              <td>unknown</td>
+              <td class="addr">unknown</td>
+              <td>GoPlus: no data returned</td>
+              <td>Tiny pool, GoPlus no data, No evidence of scam found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="liquidity-chart-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="liquidity-chart-heading">Liquidity Comparison: Real BEM vs 10 BSC Clones</h2>
+          <p>Proportional pool liquidity from verified 2026-12-10 DexScreener and Dexonomics snapshots. B2 is highlighted in red due to mintable bytecode, unverified source, and a creator linked to 1,607 honeypots. No evidence of scam found.</p>
+        </div>
+      </div>
+      <div id="clone-liquidity-chart" class="panel">
+        <div class="chart-list">
+          <div class="chart-row">
+            <span class="chart-label">Real BEM (Canonical)</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill chart-bar-accent" style="width: 100%"></div></div>
+            <span class="chart-val num">$45,000</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">B2 BEM (mintable, 1,607 honeypot link)</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill chart-bar-danger" style="width: 32.2%"></div></div>
+            <span class="chart-val num">$14,500</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">H1 Behemoth (4,093 holders)</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 31.8%"></div></div>
+            <span class="chart-val num">$14,320</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">H2 Behemoth (PancakeSwap V3)</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 13.8%"></div></div>
+            <span class="chart-val num">$6,216</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">T3 TapeOut (paired vs real BEM)</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 11.1%"></div></div>
+            <span class="chart-val num">$4,985</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">B1 BEM (Four.meme)</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 8%"></div></div>
+            <span class="chart-val num">$3,600</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">T2 TapeOut (Four.meme)</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 7.6%"></div></div>
+            <span class="chart-val num">$3,400</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">T1 TapeOut (Four.meme)</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 7.1%"></div></div>
+            <span class="chart-val num">$3,200</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">H3 Behemoth (paired vs real BEM)</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 4.5%"></div></div>
+            <span class="chart-val num">$2,039</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">B3 BEM (BEM/ASTER pair)</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 1.5%"></div></div>
+            <span class="chart-val num">$691</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">H4 Behemoth (Behemoth/ASTER)</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 0.4%"></div></div>
+            <span class="chart-val num">$127</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="deployer-diagram-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="deployer-diagram-heading">Shared Deployer Link Diagram</h2>
+          <p>On-chain deployment trace connecting deployer 0x8dbef7eee8c691dc802f8e563112eb3adcbb5b23 to T3 and H1. Factual link only; No evidence of scam found.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <svg id="deployer-cluster-svg" class="cluster-svg" viewBox="0 0 760 240" role="img" aria-label="Shared deployer link diagram for 0x8dbef7eee8c691dc802f8e563112eb3adcbb5b23 connected to T3 and H1">
+          <rect x="24" y="76" width="260" height="88" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="40" y="106" fill="var(--accent)" font-family="var(--font-sans)" font-size="13" font-weight="600">Shared BSC Deployer</text>
+          <text x="40" y="128" fill="var(--text)" font-family="var(--font-mono)" font-size="12">0x8dbef7eee8c691dc802f8e563112eb</text>
+          <text x="40" y="146" fill="var(--text)" font-family="var(--font-mono)" font-size="12">3adcbb5b23</text>
+
+          <path d="M284 106 C360 106, 360 58, 436 58" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+          <path d="M284 134 C360 134, 360 182, 436 182" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="322" y="74" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="11">deployed</text>
+          <text x="322" y="172" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="11">deployed</text>
+
+          <rect x="436" y="18" width="300" height="86" rx="10" fill="var(--surface-raised)" stroke="var(--border-strong)" stroke-width="1.5"/>
+          <text x="454" y="44" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">T3: TapeOut (Flap DEX)</text>
+          <text x="454" y="66" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12">308 holders, paired vs real BEM, $4,985.45</text>
+          <text x="454" y="86" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">0x3142892d1ae4b98eaf9e0471445f5474be0e7777</text>
+
+          <rect x="436" y="136" width="300" height="86" rx="10" fill="var(--surface-raised)" stroke="var(--border-strong)" stroke-width="1.5"/>
+          <text x="454" y="162" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">H1: Behemoth (PancakeSwap V2)</text>
+          <text x="454" y="184" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12">4,093 holders, WBNB pair, $14,320.44</text>
+          <text x="454" y="204" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">0x4E8fc9E5a6D2b9C6e7ca8b923661CA4E78087777</text>
+        </svg>
+        <p class="field-hint">Caption: Deployer 0x8dbef7eee8c691dc802f8e563112eb3adcbb5b23 created both T3 and H1. This diagram records a factual on-chain deployer link; No evidence of scam found.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="solana-cluster-heading">
+      <div class="section-head">
+        <h2 id="solana-cluster-heading">Solana pump.fun squat cluster and Uniswap V4 pair</h2>
+        <p>Checked via DexScreener pairs API on 2026-12-10.</p>
+      </div>
+      <div class="panel-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Solana pump.fun listings (7+ pairs)</h3>
+            <span class="badge badge-unknown">Mint null in API</span>
+          </div>
+          <dl class="kv-list">
+            <dt>Listing count</dt>
+            <dd>7+ DexScreener Solana pair listings under Tapeout / TAPEOUT on pump.fun</dd>
+            <dt>Market cap range</dt>
+            <dd class="num">~$2,000 to $2,337 (~0 txns)</dd>
+            <dt>Notable listing</dt>
+            <dd class="addr">9voBGU4SyB3fXkikMwsCuqMDbTg4eFEbtDb3YNeaAzBr</dd>
+            <dt>Domain mismatch</dt>
+            <dd>Links tapeout.world (NOT official tapeout.net) and an X account</dd>
+            <dt>Mint verification</dt>
+            <dd>Mint addresses not verifiable via DexScreener pairs API (returned null). No evidence of scam found.</dd>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Uniswap V4 pair and official processors</h3>
+            <span class="badge badge-unverified">Reference check</span>
+          </div>
+          <dl class="kv-list">
+            <dt>Uniswap V4 pair</dt>
+            <dd>TapeOutWorld / USDT ($1 liquidity)</dd>
+            <dt>Pair ID</dt>
+            <dd class="addr">0x32dd49012e1593396639797a2c67ac462bc27c32097a3276cf2c8c8caa483353</dd>
+            <dt>Token status</dt>
+            <dd>Token contract unretrievable. No evidence of scam found.</dd>
+            <dt>Official Behemoth</dt>
+            <dd class="addr">0x1F5C…f12C (processor per bembsc.net)</dd>
+            <dt>Official TapeOut</dt>
+            <dd class="addr">0xb102…a14C (processor per bembsc.net)</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="non-clones-heading">
+      <div class="section-head">
+        <h2 id="non-clones-heading">Same ticker, not clones</h2>
+        <p>Tokens sharing the BEM ticker or TapeOut name context that predate TapeOut or carry a different symbol. Do not list these as copies.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Symbol</th>
+              <th>Classification</th>
+              <th>Verified distinction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bemil</td>
+              <td class="mono">BEM</td>
+              <td><span class="badge badge-verified">Not a clone</span></td>
+              <td>Play-to-Earn game token, 15,337 holders, predates TapeOut.</td>
+            </tr>
+            <tr>
+              <td>Bitcoin Empire</td>
+              <td class="mono">BEM</td>
+              <td><span class="badge badge-verified">Not a clone</span></td>
+              <td>Pools from Feb 2022, predates TapeOut by 4+ years.</td>
+            </tr>
+            <tr>
+              <td>Baby Elon M / BEM V2</td>
+              <td class="mono">BEM</td>
+              <td><span class="badge badge-verified">Not a clone</span></td>
+              <td>Old dead meme pairs unrelated to TapeOut.</td>
+            </tr>
+            <tr>
+              <td>TapeOut Atlas</td>
+              <td class="mono">ATLAS</td>
+              <td><span class="badge badge-verified">Not a clone</span></td>
+              <td>Different symbol (ATLAS), paired against real BEM, not a clone.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="alerts-feed-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="alerts-feed-heading">Clone Watch Alerts and JSON Feed</h2>
+          <p>Static v1 webhook template with no hosted backend. Poll the JSON feed directly or copy this template into your own Telegram or webhook bot.</p>
+        </div>
+        <a class="btn-secondary btn-sm" href="../api/clones.json">clones.json feed</a>
+      </div>
+      <div class="alert-template-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Opt-in webhook payload template</h3>
+            <span class="badge badge-unverified">Static v1 template</span>
+          </div>
+          <p>No hosted alert server runs on TapeTrust. Use this static payload schema in your own cron worker against <code>api/clones.json</code>. Every listed entry carries factual flags and the status: No evidence of scam found.</p>
+          <div class="btn-row">
+            <button id="copy-alert-webhook" class="btn-primary btn-sm" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><rect x="5.5" y="5.5" width="8.25" height="8.25" rx="1.5"/><path d="M10.5 5.5V3.75a1.5 1.5 0 0 0-1.5-1.5H3.75a1.5 1.5 0 0 0-1.5 1.5V9a1.5 1.5 0 0 0 1.5 1.5H5.5"/></svg>
+              <span>Copy alert template</span>
+            </button>
+            <span id="copy-alert-status" class="field-hint" aria-live="polite">Static template ready to copy.</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Telegram / webhook JSON payload</h3>
+            <span class="badge badge-demo">Schema v1.1</span>
+          </div>
+          <pre id="alert-webhook-template" class="code-block mono">{
+  "source": "api/clones.json",
+  "event": "tapetrust.clone_watch.v1",
+  "chain": "bsc",
+  "canonical_bem": "0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a",
+  "watched_clone_id": "B2",
+  "contract": "0x46fca5e03a602acb5d8e9201c2d0060feee26d53",
+  "pair": "BEM/WBNB",
+  "liquidity_usd": "$14.5K",
+  "goplus_flags": "is_mintable: 1, is_open_source: 0, honeypot_with_same_creator: 1607",
+  "status": "No evidence of scam found",
+  "snapshot_date": "2026-12-10"
+}</pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="evidence-rules-heading">
+      <div class="section-head">
+        <h2 id="evidence-rules-heading">Evidence rules for Clone Watch</h2>
+        <p>Allowed labels only. Every claim must cite a verifiable API field or on-chain record.</p>
+      </div>
+      <div class="panel">
+        <ul>
+          <li><strong>Allowed labels:</strong> Canonical Contract, Verified Security Flags, Low Liquidity / Concentrated Holders, Deployer Address Link (Factual Only), Unverified API Data (Null), Same Ticker Not a Clone, and No evidence of scam found.</li>
+          <li><strong>Prohibited labels:</strong> Unproven fraud or rug accusations. TapeTrust reports raw GoPlus, Dexonomics, and DexScreener numbers verbatim alongside the explicit status: No evidence of scam found.</li>
+          <li><strong>Deployer links:</strong> Shared deployer addresses (such as 0x8dbef7eee8c691dc802f8e563112eb3adcbb5b23 across T3 and H1) are stated strictly as on-chain deployment links, never as proof of intent.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p data-i18n="footer.disclaimer">TapeTrust is an independent community verification tool, not an official TapeOut product. Snapshot data verified on 2026-12-09 and 2026-12-10.</p>
+        <p>Data snapshot dates: 2026-12-10 on-chain, GoPlus, and Foundation checks; 2026-12-09 baseline audit; 2026-12-07T08:30Z Radar snapshot.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../registry/" data-i18n="nav.registry">Registry</a>
+        <a href="../contract/" data-i18n="nav.contract">Contract</a>
+        <a href="../clones/" data-i18n="nav.clones">Clones</a>
+        <a href="../radar/" data-i18n="nav.radar">Radar</a>
+        <a href="../foundation/" data-i18n="nav.foundation">Foundation</a>
+        <a href="../why/" data-i18n="nav.why">Why</a>
+        <a href="../method/" data-i18n="nav.method">Method</a>
+        <span data-i18n="footer.apiLabel">JSON feeds:</span>
+        <a href="../api/registry.json">/api/registry.json</a>
+        <a href="../api/clones.json">/api/clones.json</a>
+        <a href="../api/contract.json">/api/contract.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/tools.js"></script>
+</body>
+</html>

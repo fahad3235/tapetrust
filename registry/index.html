@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proof-of-Build Registry | TapeTrust</title>
+  <meta name="description" content="Live 0/14 Proof-of-Build slot grid, 3 DEMO registry entries, builder profiles, 30-day expiry countdown queue, 5-step browser PoB validator, and badge rules.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M8 1.75 13.25 4v3.75c0 3.25-2.2 5.75-5.25 6.5-3.05-.75-5.25-3.25-5.25-6.5V4L8 1.75Z"/><path d="M5.75 8.1 7.25 9.6l3-3.1"/></svg>
+        <span>TapeTrust</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list" id="site-nav">
+          <li><a class="nav-link" href="../registry/" aria-current="page" data-i18n="nav.registry">Registry</a></li>
+          <li><a class="nav-link" href="../contract/" data-i18n="nav.contract">Contract</a></li>
+          <li><a class="nav-link" href="../clones/" data-i18n="nav.clones">Clones</a></li>
+          <li><a class="nav-link" href="../radar/" data-i18n="nav.radar">Radar</a></li>
+          <li><a class="nav-link" href="../foundation/" data-i18n="nav.foundation">Foundation</a></li>
+          <li><a class="nav-link" href="../why/" data-i18n="nav.why">Why</a></li>
+          <li><a class="nav-link" href="../method/" data-i18n="nav.method">Method</a></li>
+        </ul>
+      </nav>
+      <div class="btn-row">
+        <button type="button" id="lang-toggle" class="btn-secondary btn-sm lang-btn" aria-pressed="false">中文 / EN</button>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M2.5 4.25h11"/><path d="M2.5 8h11"/><path d="M2.5 11.75h11"/></svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-head">
+      <h1 data-i18n="registry.title">Proof-of-Build Registry</h1>
+      <p data-i18n="registry.sub">Live Proof-of-Build slots stand at 0 of 14. Seeded examples below carry DEMO badges until verified builds ship.</p>
+    </div>
+
+    <section class="section" aria-labelledby="slots-heading">
+      <div class="section-head">
+        <h2 id="slots-heading">Live PoB Slot Grid: 0 / 14 Filled</h2>
+        <div class="btn-row">
+          <span class="live-status" id="pob-live-note">Snapshot 2026-12-10 13:07 Dhaka</span>
+          <a class="btn-secondary btn-sm" href="../api/registry.json">JSON feed</a>
+          <button type="button" id="refresh-pob-status" class="btn-secondary btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M13.25 3.25v3.25H10"/><path d="M2.75 12.75V9.5H6"/><path d="M12.95 6.5A5.25 5.25 0 0 0 3.8 4.8L2.75 6"/><path d="M3.05 9.5a5.25 5.25 0 0 0 9.15 1.7l1.05-1.2"/></svg>
+            <span>Check live status</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="alert-bar alert-bar-warn">
+        <div>
+          <strong>foundation.tapeout.net:</strong> EMPTY SLOTS, WAITING FOR THE FIRST VERIFIED WORK. <code>data/pob/index.json</code> returned <code>{"blocks": []}</code>; <code>/pob</code> and <code>/proof-of-build</code> returned 404.
+        </div>
+        <span class="badge badge-unverified">0 / 14 live</span>
+      </div>
+
+      <div class="slot-grid section" aria-label="14 live Proof-of-Build slots">
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 01</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 02</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 03</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 04</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 05</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 06</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 07</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 08</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 09</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 10</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 11</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 12</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 13</span><span class="slot-status">EMPTY</span></div>
+        <div class="slot-tile slot-empty"><span class="slot-number">Slot 14</span><span class="slot-status">EMPTY</span></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="demo-registry-heading">
+      <div class="section-head">
+        <h2 id="demo-registry-heading">Seeded Registry Examples</h2>
+        <p>Seeded DEMO examples only; never real verified PoB slots. Live PoB stays 0 / 14.</p>
+      </div>
+
+      <div class="search-form">
+        <label for="registry-search" class="sr-only">Filter DEMO registry entries</label>
+        <input id="registry-search" class="search-input" type="search" placeholder="Filter by project, owner, or repository">
+        <div class="filter-bar" role="group" aria-label="Filter DEMO entries">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (3)</button>
+          <button type="button" class="filter-btn" data-filter="kernel" aria-pressed="false">Kernel</button>
+          <button type="button" class="filter-btn" data-filter="tooling" aria-pressed="false">Tooling</button>
+          <button type="button" class="filter-btn" data-filter="community" aria-pressed="false">Community</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="registry-table">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Repository</th>
+              <th>Builder</th>
+              <th>Commit</th>
+              <th>Badge</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-category="kernel" data-builder="TapeOutProtocol" data-search="tapekit tapeoutprotocol/tapekit browser kernel demo">
+              <td><strong>TapeKit</strong></td>
+              <td><a class="mono" href="https://github.com/TapeOutProtocol/TapeKit" target="_blank" rel="noopener noreferrer">TapeOutProtocol/TapeKit</a></td>
+              <td>TapeOutProtocol (25 commits; TheCYPER 2, jeffwang996 1)</td>
+              <td class="mono">demo-example</td>
+              <td><span class="badge badge-demo">DEMO</span></td>
+              <td>28 commits 2026-09-13 to 2026-11-23; browser kernel; DEMO only.</td>
+            </tr>
+            <tr data-category="tooling" data-builder="wadezigh96" data-search="xaverus wadezigh96/xaverus safe agent passport demo">
+              <td><strong>Xaverus</strong></td>
+              <td><a class="mono" href="https://github.com/wadezigh96/Xaverus" target="_blank" rel="noopener noreferrer">wadezigh96/Xaverus</a></td>
+              <td>wadezigh96 (90 commits first API page)</td>
+              <td class="mono">demo-example</td>
+              <td><span class="badge badge-demo">DEMO</span></td>
+              <td>2026-09-20 to 2026-12-07; Safe Agent Passport; DEMO only.</td>
+            </tr>
+            <tr data-category="community" data-builder="spongemochi" data-search="awesome-tapeout spongemochi/awesome-tapeout community list demo">
+              <td><strong>awesome-tapeout</strong></td>
+              <td><a class="mono" href="https://github.com/spongemochi/awesome-tapeout" target="_blank" rel="noopener noreferrer">spongemochi/awesome-tapeout</a></td>
+              <td>spongemochi (16 commits)</td>
+              <td class="mono">demo-example</td>
+              <td><span class="badge badge-demo">DEMO</span></td>
+              <td>2026-12-03 to 2026-12-09 (created 2026-12-05T07:07Z); DEMO only.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="profiles-heading">
+      <div class="section-head">
+        <h2 id="profiles-heading">Builder Profiles (DEMO)</h2>
+        <p>Example builder cards derived from the three seeded repositories. Live PoB slots remain 0 / 14.</p>
+      </div>
+
+      <div class="profile-grid" id="builder-profiles-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>TapeOutProtocol</h3>
+            <span class="badge badge-demo">DEMO</span>
+          </div>
+          <p class="num">25 commits by org (28 total; TheCYPER 2, jeffwang996 1)</p>
+          <p><a class="mono" href="https://github.com/TapeOutProtocol/TapeKit" target="_blank" rel="noopener noreferrer">TapeOutProtocol/TapeKit</a></p>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary btn-sm builder-filter-btn" data-builder="TapeOutProtocol">Filter table</button>
+            <a class="btn-secondary btn-sm" href="https://github.com/TapeOutProtocol" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>wadezigh96</h3>
+            <span class="badge badge-demo">DEMO</span>
+          </div>
+          <p class="num">90 commits (first API page)</p>
+          <p><a class="mono" href="https://github.com/wadezigh96/Xaverus" target="_blank" rel="noopener noreferrer">wadezigh96/Xaverus</a></p>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary btn-sm builder-filter-btn" data-builder="wadezigh96">Filter table</button>
+            <a class="btn-secondary btn-sm" href="https://github.com/wadezigh96" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>spongemochi</h3>
+            <span class="badge badge-demo">DEMO</span>
+          </div>
+          <p class="num">16 commits</p>
+          <p><a class="mono" href="https://github.com/spongemochi/awesome-tapeout" target="_blank" rel="noopener noreferrer">spongemochi/awesome-tapeout</a></p>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary btn-sm builder-filter-btn" data-builder="spongemochi">Filter table</button>
+            <a class="btn-secondary btn-sm" href="https://github.com/spongemochi" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="expiry-heading">
+      <div class="section-head">
+        <h2 id="expiry-heading">30-Day Expiry Countdown Queue (DEMO)</h2>
+        <p>Demo badges expiring within 30 days of 2026-12-10 trigger renewal checks.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="expiry-queue-table">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Status</th>
+              <th>Verified</th>
+              <th>Expires</th>
+              <th>Remaining</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="expiry-queue-body">
+            <tr>
+              <td><strong>awesome-tapeout</strong> (<span class="mono">spongemochi/awesome-tapeout</span>)</td>
+              <td><span class="badge badge-demo">DEMO</span></td>
+              <td class="num">2026-01-02</td>
+              <td class="num">2027-01-02</td>
+              <td><span class="countdown-pill countdown-soon">23 days remaining</span></td>
+              <td><a href="#pob-flow-heading">Run renewal checklist</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="pob-flow-heading">
+      <div class="section-head">
+        <h2 id="pob-flow-heading">5-Step PoB Submission Flow</h2>
+        <p>Browser dry-run validator testing all five verification gates locally.</p>
+      </div>
+
+      <form id="pob-validator-form" class="step-list" novalidate>
+        <div class="step-item">
+          <div class="panel-head">
+            <h3>1. Public GitHub repo and pinned commit SHA</h3>
+            <span class="badge badge-unverified" id="step-1-badge">Pending</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pob-repo">Public GitHub URL</label>
+              <input id="pob-repo" class="input mono" type="url" placeholder="https://github.com/TapeOutProtocol/TapeKit">
+            </div>
+            <div class="field">
+              <label for="pob-commit">Pinned 40-hex commit SHA</label>
+              <input id="pob-commit" class="input mono" type="text" placeholder="40 lowercase hex characters">
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="panel-head">
+            <h3>2. Built artifact and SHA-256 hash</h3>
+            <span class="badge badge-unverified" id="step-2-badge">Pending</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pob-artifact">Artifact path</label>
+              <input id="pob-artifact" class="input mono" type="text" placeholder="build/circuit.tape">
+            </div>
+            <div class="field">
+              <label for="pob-sha256">Artifact SHA-256 (64 hex)</label>
+              <input id="pob-sha256" class="input mono" type="text" placeholder="64 hex characters">
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="panel-head">
+            <h3>3. GitHub Actions SLSA and actions/attest YAML</h3>
+            <button type="button" id="copy-slsa-yaml" class="btn-secondary btn-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><rect x="5.5" y="5.5" width="8.25" height="8.25" rx="1.5"/><path d="M10.5 5.5V3.75a1.5 1.5 0 0 0-1.5-1.5H3.75a1.5 1.5 0 0 0-1.5 1.5V9a1.5 1.5 0 0 0 1.5 1.5H5.5"/></svg>
+              <span>Copy YAML</span>
+            </button>
+          </div>
+          <pre id="slsa-yaml" class="code-block mono">name: pob-attest
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write
+  contents: read
+  attestations: write
+jobs:
+  build-and-attest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sha256sum build/circuit.tape > build/SHA256SUMS
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: build/circuit.tape</pre>
+          <label class="check-row">
+            <input type="checkbox" id="pob-workflow-confirm">
+            <span>Deterministic workflow matches the pinned commit.</span>
+          </label>
+        </div>
+
+        <div class="step-item">
+          <div class="panel-head">
+            <h3>4. Sigstore signed attestation check</h3>
+            <span class="badge badge-unverified" id="step-4-badge">Pending</span>
+          </div>
+          <div class="field">
+            <label for="pob-attestation">Rekor log URL or bundle SHA-256</label>
+            <input id="pob-attestation" class="input mono" type="text" placeholder="https://search.sigstore.dev/?logIndex=123456789">
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="panel-head">
+            <h3>5. Independent human reviewer checklist</h3>
+            <span class="badge badge-unverified" id="step-5-badge">Pending</span>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" class="reviewer-check" id="rev-commit">
+            <span>Public commit matches attested build input.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="reviewer-check" id="rev-original">
+            <span>Original code, not a fork or copy.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="reviewer-check" id="rev-rebuild">
+            <span>Reviewer reproduced artifact SHA-256 hash.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="reviewer-check" id="rev-license">
+            <span>Open license and build instructions present.</span>
+          </label>
+
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">Validate test submission</button>
+            <button type="button" id="load-pob-sample" class="btn-secondary">Load DEMO test sample</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="pob-validation-output" class="panel section" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="section" aria-labelledby="rules-heading">
+      <div class="section-head">
+        <h2 id="rules-heading">Badge Rules and Hard Policy Catch</h2>
+      </div>
+
+      <div class="panel-grid">
+        <article class="panel">
+          <h3>Explicit Badge Rules</h3>
+          <ul>
+            <li><strong>Commit-pinned:</strong> Badges bind to an exact commit SHA.</li>
+            <li><strong>Fork is not verified:</strong> Forks and copied repos fail review.</li>
+            <li><strong>12-month validity:</strong> Badges expire yearly with random re-verification.</li>
+            <li><strong>Public rejection reasons:</strong> Every rejection publishes technical reasons.</li>
+          </ul>
+        </article>
+
+        <article class="panel panel-raised">
+          <div class="panel-head">
+            <h3>Hard Policy Catch</h3>
+            <span class="badge badge-warn">Applies to TapeOut core</span>
+          </div>
+          <p>TapeOut’s own core projects (protocol, TapeRelay, TapeCode, FabX) have no public repos as of 2026-12-10 and cannot earn a badge without publishing code.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="reviewer-roster" aria-labelledby="roster-heading">
+      <div class="section-head">
+        <h2 id="roster-heading">Public Reviewer Roster and Conflict-of-Interest Policy</h2>
+        <div class="btn-row">
+          <a class="btn-secondary btn-sm" href="../api/reviewers.json">JSON roster (/api/reviewers)</a>
+          <a class="btn-secondary btn-sm" href="../REVIEWERS.md">Policy (REVIEWERS.md)</a>
+        </div>
+      </div>
+
+      <div class="alert-bar">
+        <div>
+          <strong>Status:</strong> Recruiting independent reviewers. Reviewers must recuse themselves on any own, co-authored, or affiliated submission.
+        </div>
+        <span class="badge badge-unverified">Open for PR applications</span>
+      </div>
+
+      <div class="table-wrap section">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Handle</th>
+              <th>Role</th>
+              <th>Recusal policy</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a class="mono" href="https://github.com/fahad3235" target="_blank" rel="noopener noreferrer">fahad3235</a></td>
+              <td>Maintainer</td>
+              <td>Recused on own, co-authored, or affiliated submissions</td>
+              <td><span class="badge badge-verified">Active maintainer</span></td>
+            </tr>
+            <tr>
+              <td>Independent reviewers</td>
+              <td>Reproducible build verifiers</td>
+              <td>Must differ from the builder handle and verify all 5 PoB gates</td>
+              <td><span class="badge badge-unverified">Recruiting via PR</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p data-i18n="footer.disclaimer">TapeTrust is an independent community verification tool, not an official TapeOut product. Snapshot data verified on 2026-12-09 and 2026-12-10.</p>
+        <p>
+          <span data-i18n="footer.apiLabel">JSON feeds:</span>
+          <a href="../api/registry.json">/api/registry</a>
+          <a href="../api/clones.json">/api/clones</a>
+          <a href="../api/contract.json">/api/contract</a>
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="../registry/" data-i18n="nav.registry">Registry</a>
+        <a href="../contract/" data-i18n="nav.contract">Contract</a>
+        <a href="../clones/" data-i18n="nav.clones">Clones</a>
+        <a href="../radar/" data-i18n="nav.radar">Radar</a>
+        <a href="../foundation/" data-i18n="nav.foundation">Foundation</a>
+        <a href="../why/" data-i18n="nav.why">Why</a>
+        <a href="../method/" data-i18n="nav.method">Method</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/search.js"></script>
+</body>
+</html>

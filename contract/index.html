@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEM Token and Minter Contract Verification | TapeTrust</title>
+  <meta name="description" content="Live BSC RPC check, BEM token and UUPS minter separation, verbatim GoPlus flags, and supply cap verification.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M8 1.75 13.25 4v3.75c0 3.25-2.2 5.75-5.25 6.5-3.05-.75-5.25-3.25-5.25-6.5V4L8 1.75Z"/><path d="M5.75 8.1 7.25 9.6l3-3.1"/></svg>
+        <span>TapeTrust</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list" id="site-nav">
+          <li><a class="nav-link" href="../registry/" data-i18n="nav.registry">Registry</a></li>
+          <li><a class="nav-link" href="../contract/" aria-current="page" data-i18n="nav.contract">Contract</a></li>
+          <li><a class="nav-link" href="../clones/" data-i18n="nav.clones">Clones</a></li>
+          <li><a class="nav-link" href="../radar/" data-i18n="nav.radar">Radar</a></li>
+          <li><a class="nav-link" href="../foundation/" data-i18n="nav.foundation">Foundation</a></li>
+          <li><a class="nav-link" href="../why/" data-i18n="nav.why">Why</a></li>
+          <li><a class="nav-link" href="../method/" data-i18n="nav.method">Method</a></li>
+        </ul>
+      </nav>
+      <div class="btn-row">
+        <button type="button" id="lang-toggle" class="btn-secondary btn-sm lang-btn" aria-pressed="false">中文 / EN</button>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M2.5 4.25h11"/><path d="M2.5 8h11"/><path d="M2.5 11.75h11"/></svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-head">
+      <h1 data-i18n="contract.title">BEM Contract and Minter Verification</h1>
+      <p data-i18n="contract.sub">Direct BNB Smart Chain RPC and GoPlus Security reads comparing the canonical BEM token, UUPS minter proxy, and Mining Factory note.</p>
+    </div>
+
+    <section class="section" aria-labelledby="rpc-panel-heading">
+      <div class="panel panel-raised">
+        <div class="panel-head">
+          <h2 id="rpc-panel-heading">Live BSC RPC Check</h2>
+          <div class="btn-row">
+            <a class="btn-secondary btn-sm" href="../api/contract.json">JSON feed (/api/contract)</a>
+            <button type="button" id="reverify-bsc" class="btn-primary btn-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M13.25 3.25v3.25H10"/><path d="M2.75 12.75V9.5H6"/><path d="M12.95 6.5A5.25 5.25 0 0 0 3.8 4.8L2.75 6"/><path d="M3.05 9.5a5.25 5.25 0 0 0 9.15 1.7l1.05-1.2"/></svg>
+              <span data-i18n="common.reverify">Re-verify live</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-label">BSC block number</span>
+            <span class="stat-value num" id="rpc-block">138,488,249</span>
+            <span class="stat-meta" id="rpc-source">BSC JSON-RPC snapshot</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">BEM totalSupply</span>
+            <span class="stat-value num" id="rpc-supply">691,461.21 BEM</span>
+            <span class="stat-meta">+1,220 in ~6h</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Multisig balance</span>
+            <span class="stat-value num" id="rpc-multisig">3,660.92 BEM</span>
+            <span class="stat-meta"><code class="mono">0x04B6...50Ee</code></span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Fetch time</span>
+            <span class="stat-value" id="rpc-fetched">2026-12-10 13:11 Dhaka</span>
+            <span class="stat-meta" id="rpc-status-note">BscScan HTTP 403 on 2026-12-10</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="verdict-heading">
+      <div class="verdict-box">
+        <h2 id="verdict-heading">Contract Verdict</h2>
+        <p>"No owner" is TRUE. "Permanently sealed" as a supply guarantee is FALSE. The token has no owner and cannot be upgraded — but minting has no cap check, so the 21M figure is a display constant, not an enforced limit.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="mint-sim-heading">
+      <div class="sim-panel" id="mint-sim-panel">
+        <div class="panel-head">
+          <h2 id="mint-sim-heading">Mint Cap Simulator (Interactive Verification)</h2>
+          <span class="badge badge-warn">No cap guard in mint()</span>
+        </div>
+
+        <div class="sim-controls">
+          <div class="field">
+            <label for="sim-caller">Caller address</label>
+            <select id="sim-caller" class="select">
+              <option value="minter">Minter proxy (0x7e2e…b46)</option>
+              <option value="eoa">Random EOA</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sim-amount">Mint amount (BEM)</label>
+            <input id="sim-amount" class="input mono num" type="number" min="0" step="any" value="21000000">
+          </div>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="Mint amount presets">
+          <button type="button" class="btn-secondary btn-sm sim-preset" data-amount="1220">+1,220 BEM (6h pace)</button>
+          <button type="button" class="btn-secondary btn-sm sim-preset" data-amount="1000000">+1,000,000 BEM</button>
+          <button type="button" class="btn-secondary btn-sm sim-preset" data-amount="21000000">+21,000,000 BEM (full constant)</button>
+        </div>
+
+        <div class="sim-bar-track" aria-label="Simulated supply against 21,000,000 MAX_SUPPLY constant">
+          <div class="sim-bar-fill sim-bar-overflow" id="sim-bar-fill"></div>
+        </div>
+
+        <div class="sim-output" id="mint-sim-result" aria-live="polite">
+          <div class="panel-head">
+            <strong>Simulates SUCCESS — mint() checks only msg.sender == minter, no cap guard</strong>
+            <span class="badge badge-revoked">Exceeds 21M constant</span>
+          </div>
+          <p class="num">Starting supply: 691,461.21 BEM (block 138,488,249) | Simulated totalSupply: 21,691,461.21 BEM vs 21,000,000.00 MAX_SUPPLY constant (+691,461.21 BEM over).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contracts-heading">
+      <div class="section-head">
+        <h2 id="contracts-heading">Three Separate Contracts</h2>
+        <p>Each address is verified separately and must not be conflated.</p>
+      </div>
+
+      <div class="panel-grid-3">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>a. BEM Token</h3>
+            <span class="badge badge-warn">No cap check</span>
+          </div>
+          <p class="addr">0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a</p>
+          <dl class="kv-list">
+            <dt>Owner</dt>
+            <dd>No owner() function</dd>
+            <dt>Proxy</dt>
+            <dd>Not a proxy</dd>
+            <dt>Mint test</dt>
+            <dd>21M mint simulates cleanly</dd>
+            <dt>Supply</dt>
+            <dd class="num">691,461.21 BEM (+1,220 in ~6h)</dd>
+            <dt>Display max</dt>
+            <dd class="num">21,000,000 (rem. 20,308,538.998)</dd>
+            <dt>Market</dt>
+            <dd class="num">$6.74 CG, $6.78 DS, $45k pool</dd>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>b. Minter UUPS Proxy</h3>
+            <span class="badge badge-verified">Sealed and 0x0</span>
+          </div>
+          <p class="addr">0x7e2e0dc66a3bd9103e69b766afa62d9f7b697b46</p>
+          <dl class="kv-list">
+            <dt>Impl</dt>
+            <dd class="addr">0xa3dbe873da37cd4e4a13c7cef23a7db6ca60f898</dd>
+            <dt>Owner</dt>
+            <dd class="addr">0x0000000000000000000000000000000000000000</dd>
+            <dt>Flags</dt>
+            <dd class="mono">isSealed=true, tasksFrozen=true, paused=false</dd>
+            <dt>startTime</dt>
+            <dd class="num">2026-08-03 06:06:12 +06</dd>
+            <dt>Creator</dt>
+            <dd class="addr">0x571d447f4f24688ec35ccf07f1d6993655f6af15</dd>
+            <dt>Privileged</dt>
+            <dd>Creator calls revert</dd>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>c. Mining Factory / TapeHub</h3>
+            <span class="badge badge-unverified">3/5 multisig</span>
+          </div>
+          <p class="addr">0x04B649076a11819EF7AdA36e02DD55e0923550Ee</p>
+          <dl class="kv-list">
+            <dt>Source</dt>
+            <dd>tapeout.net footer admission</dd>
+            <dt>Threshold</dt>
+            <dd>3 / 5 multisig</dd>
+            <dt>Upgradeable</dt>
+            <dd>Factory / TapeHub upgradeable under 3/5 multisig</dd>
+            <dt>Separation</dt>
+            <dd>Separate from BEM token</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="goplus-heading">
+      <div class="section-head">
+        <h2 id="goplus-heading">GoPlus Token Security Table</h2>
+        <p>Verbatim flags for BEM on BSC; BscScan returned HTTP 403 on 2026-12-10.</p>
+      </div>
+
+      <div class="alert-bar">
+        <div>
+          <strong>Missing field:</strong> GoPlus returns no <code>owner_address</code> field at all for this token.
+        </div>
+        <span class="badge badge-unknown">owner_address absent</span>
+      </div>
+
+      <div class="table-wrap section">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Value</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">is_open_source</td><td class="mono">1</td><td>Verified source</td></tr>
+            <tr><td class="mono">is_proxy</td><td class="mono">0</td><td>Not a proxy</td></tr>
+            <tr><td class="mono">is_mintable</td><td class="mono">1</td><td>Mint function present</td></tr>
+            <tr><td class="mono">owner_address</td><td class="mono">absent</td><td>No owner_address field returned</td></tr>
+            <tr><td class="mono">can_take_back_ownership</td><td class="mono">0</td><td>No reclaim path</td></tr>
+            <tr><td class="mono">hidden_owner</td><td class="mono">0</td><td>No hidden owner</td></tr>
+            <tr><td class="mono">selfdestruct</td><td class="mono">0</td><td>No selfdestruct</td></tr>
+            <tr><td class="mono">transfer_pausable</td><td class="mono">0</td><td>Transfers unpausable</td></tr>
+            <tr><td class="mono">is_honeypot</td><td class="mono">0</td><td>Not a honeypot</td></tr>
+            <tr><td class="mono">cannot_buy / cannot_sell_all</td><td class="mono">0 / 0</td><td>Unrestricted trading</td></tr>
+            <tr><td class="mono">is_blacklisted / is_whitelisted</td><td class="mono">0 / 0</td><td>No access lists</td></tr>
+            <tr><td class="mono">is_anti_whale</td><td class="mono">0</td><td>No anti-whale limit</td></tr>
+            <tr><td class="mono">transfer_tax / buy_tax / sell_tax</td><td class="mono">0 / 0 / 0</td><td>All taxes 0</td></tr>
+            <tr><td class="mono">honeypot_with_same_creator</td><td class="mono">0</td><td>Zero linked honeypots</td></tr>
+            <tr><td class="mono">is_in_dex</td><td class="mono">1</td><td>Listed on DEX</td></tr>
+            <tr><td class="mono">holder_count / lp_holder_count</td><td class="mono num">16956 / 5</td><td>16,956 holders, 5 LP</td></tr>
+            <tr><td class="mono">creator_address</td><td class="addr">0x571d447f4f24688ec35ccf07f1d6993655f6af15</td><td>Creator balance 4679.02600302</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p data-i18n="footer.disclaimer">TapeTrust is an independent community verification tool, not an official TapeOut product. Snapshot data verified on 2026-12-09 and 2026-12-10.</p>
+        <p>
+          <span data-i18n="footer.apiLabel">JSON feeds:</span>
+          <a href="../api/registry.json">/api/registry</a>
+          <a href="../api/clones.json">/api/clones</a>
+          <a href="../api/contract.json">/api/contract</a>
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="../registry/" data-i18n="nav.registry">Registry</a>
+        <a href="../contract/" data-i18n="nav.contract">Contract</a>
+        <a href="../clones/" data-i18n="nav.clones">Clones</a>
+        <a href="../radar/" data-i18n="nav.radar">Radar</a>
+        <a href="../foundation/" data-i18n="nav.foundation">Foundation</a>
+        <a href="../why/" data-i18n="nav.why">Why</a>
+        <a href="../method/" data-i18n="nav.method">Method</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/search.js"></script>
+</body>
+</html>

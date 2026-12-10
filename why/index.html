@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why TapeTrust Exists - TapeTrust</title>
+  <meta name="description" content="Five verified and contradicted gaps across Proof-of-Build, BEM supply cap checks, clone monitoring, Radar duplication, and Foundation governance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M8 1.75 13.25 4v3.75c0 3.25-2.2 5.75-5.25 6.5-3.05-.75-5.25-3.25-5.25-6.5V4L8 1.75Z"/><path d="M5.75 8.1 7.25 9.6l3-3.1"/></svg>
+        <span>TapeTrust</span>
+      </a>
+      <button id="lang-toggle" class="btn-secondary btn-sm lang-btn" type="button">中文 / EN</button>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M2.5 4.25h11"/><path d="M2.5 8h11"/><path d="M2.5 11.75h11"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav id="primary-nav" class="nav-list" aria-label="Primary">
+        <a class="nav-link" href="../registry/" data-i18n="nav.registry">Registry</a>
+        <a class="nav-link" href="../contract/" data-i18n="nav.contract">Contract</a>
+        <a class="nav-link" href="../clones/" data-i18n="nav.clones">Clones</a>
+        <a class="nav-link" href="../radar/" data-i18n="nav.radar">Radar</a>
+        <a class="nav-link" href="../foundation/" data-i18n="nav.foundation">Foundation</a>
+        <a class="nav-link" href="../why/" aria-current="page" data-i18n="nav.why">Why</a>
+        <a class="nav-link" href="../method/" data-i18n="nav.method">Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="page-head">
+      <h1 data-i18n="why.title">Why TapeTrust Exists</h1>
+      <p data-i18n="why.sub">Five core problems documented in the 2026-12-09 audit and 2026-12-10 deep-dive. Every claim is tagged by what primary sources actually prove.</p>
+    </section>
+
+    <section class="section" aria-label="Verification status key">
+      <div class="alert-bar">
+        <div class="btn-row">
+          <span class="badge badge-verified">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M5.25 8.25 7 10l3.75-4"/></svg>
+            <span>VERIFIED</span>
+          </span>
+          <span class="badge badge-revoked">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M8 2.25 14.25 13.25H1.75L8 2.25Z"/><path d="M8 6.25v3.5"/><circle cx="8" cy="11.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+            <span>CONTRADICTED</span>
+          </span>
+          <span class="badge badge-unknown">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M6.25 6.25a1.85 1.85 0 0 1 3.55.65c0 1.25-1.8 1.55-1.8 2.6"/><circle cx="8" cy="11.65" r="0.5" fill="currentColor" stroke="none"/></svg>
+            <span>UNKNOWN</span>
+          </span>
+        </div>
+        <span class="field-hint">Status badges follow direct RPC, API, and HTTP responses on 2026-12-10.</span>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="problems-heading">
+      <div class="section-head">
+        <h2 id="problems-heading">Five documented problems</h2>
+        <p>Observed directly against tapeout.foundation, BSC RPC, GoPlus, DexScreener, and GitHub API.</p>
+      </div>
+
+      <div class="result-list">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>1. Nobody can prove who built what</h3>
+            <span class="badge badge-verified">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M5.25 8.25 7 10l3.75-4"/></svg>
+              <span>VERIFIED</span>
+            </span>
+          </div>
+          <p>tapeout.foundation Proof-of-Build index reads 0 / 14 (“EMPTY SLOTS, WAITING FOR THE FIRST VERIFIED WORK”), data/pob/index.json returns <code>{"blocks": []}</code>, /pob and /proof-of-build return HTTP 404, and no registration flow exists. Furthermore, TapeOut core products (protocol, TapeRelay, TapeCode, FabX) have no public repositories.</p>
+          <dl class="kv-list">
+            <dt>Checked date</dt>
+            <dd class="num">2026-12-10 ~13:07 Dhaka (+06)</dd>
+            <dt>Sources</dt>
+            <dd>tapeout.foundation PoB index, data/pob/index.json, /pob, /proof-of-build</dd>
+            <dt>See verification</dt>
+            <dd><a href="../registry/">Proof-of-Build Registry</a></dd>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>2. The 21M supply “cap” is not a cap</h3>
+            <div class="btn-row">
+              <span class="badge badge-revoked">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M8 2.25 14.25 13.25H1.75L8 2.25Z"/><path d="M8 6.25v3.5"/><circle cx="8" cy="11.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+                <span>CONTRADICTED</span>
+              </span>
+              <span class="badge badge-verified">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M5.25 8.25 7 10l3.75-4"/></svg>
+                <span>NO OWNER VERIFIED</span>
+              </span>
+            </div>
+          </div>
+          <p>“No owner” is VERIFIED true (no owner() function, not a proxy, no pause, blacklist, or upgrade). “Permanently sealed” as a supply guarantee is CONTRADICTED: mint() has no cap check, a 21,000,000 BEM mint from the minter simulates successfully, MAX_SUPPLY is a display constant, and totalSupply was 691,461.21 BEM at block 138,488,249 (+1,220 in ~6 hours).</p>
+          <dl class="kv-list">
+            <dt>Checked date</dt>
+            <dd class="num">2026-12-10 13:11 Dhaka (+06)</dd>
+            <dt>Sources</dt>
+            <dd>BSC RPC block 138,488,249, BEM token (0x5ce033…695a) and minter (0x7e2e0d…7b46) bytecode/calls</dd>
+            <dt>See verification</dt>
+            <dd><a href="../contract/">BEM Contract Audit</a></dd>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>3. Clone tokens already exist and nobody watches them</h3>
+            <span class="badge badge-verified">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M5.25 8.25 7 10l3.75-4"/></svg>
+              <span>VERIFIED</span>
+            </span>
+          </div>
+          <p>10 BSC copy tokens found (3 BEM, 3 TapeOut, 4 Behemoth) plus 7+ Solana pump.fun listings (one linking tapeout.world instead of official tapeout.net). Risky contract profiles include B2 (mintable, unverified source, creator linked to 1,607 honeypots) and T3 (paired vs real BEM, 308 holders), plus H1 (4,093 holders, $14,320.44 liquidity). No evidence of scam found, and no official watcher exists.</p>
+          <dl class="kv-list">
+            <dt>Checked date</dt>
+            <dd class="num">2026-12-10</dd>
+            <dt>Sources</dt>
+            <dd>DexScreener, GoPlus Token Security, Dexonomics, bembsc.net</dd>
+            <dt>See verification</dt>
+            <dd><a href="../clones/">Clone Watch</a></dd>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>4. Radar cannot tell a copy from an original</h3>
+            <span class="badge badge-verified">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M5.25 8.25 7 10l3.75-4"/></svg>
+              <span>VERIFIED</span>
+            </span>
+          </div>
+          <p>4 proven duplicate pairs with byte-identical or near-identical files (tapout, remembrance-seal, tapelens, breakwaterr) all report fork: false on the GitHub API. 15 shared names span 39 repositories; KAMEVETRICS/opengate returns GitHub HTTP 404 yet remains listed on Radar. Builder verification is zero.</p>
+          <dl class="kv-list">
+            <dt>Checked date</dt>
+            <dd class="num">2026-12-10 ~13:08-13:20 Dhaka (+06)</dd>
+            <dt>Sources</dt>
+            <dd>radar.tapeout.net snapshot (2026-12-07T08:30Z), GitHub REST API</dd>
+            <dt>See verification</dt>
+            <dd><a href="../radar/">Radar Audit</a></dd>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>5. Foundation transparency is missing and approx. BEM figures contradict the stated method</h3>
+            <span class="badge badge-revoked">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M8 2.25 14.25 13.25H1.75L8 2.25Z"/><path d="M8 6.25v3.5"/><circle cx="8" cy="11.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+              <span>CONTRADICTED</span>
+            </span>
+          </div>
+          <p>Charter, grants policy, and treasury ledger return 404 despite grant-application.txt requiring applicants to attest reading the Charter and grants policy (citing sections 7-8). Signers remain unnamed 33 days past 2026-11-07. grants.json is [] (due 2026-12-11). Multisig 0x04B649076a11819EF7AdA36e02DD55e0923550Ee holds 3,660.92 BEM (X Layer address unpublished). Accelerate pool 326.01 BEM has no rules or winners. Printed approx. BEM figures imply ~$24/BEM vs $6.74 live and $6.80 7-day median (3.56x stale: Micro $120-$250 = 17.6-36.8 BEM, not 5-10 BEM).</p>
+          <dl class="kv-list">
+            <dt>Checked date</dt>
+            <dd class="num">2026-12-10 13:09 Dhaka (+06)</dd>
+            <dt>Sources</dt>
+            <dd>foundation.tapeout.net, grant-application.txt, BSC RPC, CoinGecko</dd>
+            <dt>See verification</dt>
+            <dd><a href="../foundation/">Foundation Transparency</a></dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="unknowns-link-heading">
+      <div class="alert-bar">
+        <div>
+          <h2 id="unknowns-link-heading" style="font-size: 1.0625rem;">Unresolved UNKNOWN items</h2>
+          <p>10 specific factual questions remain open because neither chain state nor public documents answer them yet.</p>
+        </div>
+        <a class="btn-secondary btn-sm" href="../method/#open-questions-heading">Read 10 open questions</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p data-i18n="footer.disclaimer">TapeTrust is an independent community verification tool, not an official TapeOut product. Snapshot data verified on 2026-12-09 and 2026-12-10.</p>
+        <p>Data snapshot dates: 2026-12-10 on-chain, GoPlus, and Foundation checks; 2026-12-09 baseline audit; 2026-12-07T08:30Z Radar snapshot.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../registry/" data-i18n="nav.registry">Registry</a>
+        <a href="../contract/" data-i18n="nav.contract">Contract</a>
+        <a href="../clones/" data-i18n="nav.clones">Clones</a>
+        <a href="../radar/" data-i18n="nav.radar">Radar</a>
+        <a href="../foundation/" data-i18n="nav.foundation">Foundation</a>
+        <a href="../why/" data-i18n="nav.why">Why</a>
+        <a href="../method/" data-i18n="nav.method">Method</a>
+        <span data-i18n="footer.apiLabel">JSON feeds:</span>
+        <a href="../api/registry.json">/api/registry.json</a>
+        <a href="../api/clones.json">/api/clones.json</a>
+        <a href="../api/contract.json">/api/contract.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/tools.js"></script>
+</body>
+</html>

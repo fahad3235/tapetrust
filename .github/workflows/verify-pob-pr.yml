@@ -1,0 +1,47 @@
+name: Verify PoB Submission PR
+
+on:
+  pull_request:
+    paths:
+      - 'api/registry.json'
+      - 'submissions/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-pob:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Validate PoB submissions against GitHub API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/verify-pob-submission.mjs --online
+
+      - name: Validate any submission JSON files in submissions/
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -d submissions ]; then
+            for f in submissions/*.json; do
+              [ -e "$f" ] || continue
+              node scripts/verify-pob-submission.mjs --online "$f"
+            done
+          fi
+
+      - name: Verify Sigstore attestation bundle (reviewer reference)
+        run: |
+          echo "Reviewers verify Sigstore artifact provenance with:"
+          echo "  gh attestation verify <artifact-path> --repo <owner/repo>"
+
+      - name: Run full verification suite
+        run: npm test

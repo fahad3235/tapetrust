@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundation Transparency - TapeTrust</title>
+  <meta name="description" content="Live TapeOut Foundation grants.json check, BSC multisig 3,660.92 BEM balance, USD-to-BEM 3.56x staleness calculator, and missing governance documents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M8 1.75 13.25 4v3.75c0 3.25-2.2 5.75-5.25 6.5-3.05-.75-5.25-3.25-5.25-6.5V4L8 1.75Z"/><path d="M5.75 8.1 7.25 9.6l3-3.1"/></svg>
+        <span>TapeTrust</span>
+      </a>
+      <button id="lang-toggle" class="btn-secondary btn-sm lang-btn" type="button">中文 / EN</button>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M2.5 4.25h11"/><path d="M2.5 8h11"/><path d="M2.5 11.75h11"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav id="primary-nav" class="nav-list" aria-label="Primary">
+        <a class="nav-link" href="../registry/" data-i18n="nav.registry">Registry</a>
+        <a class="nav-link" href="../contract/" data-i18n="nav.contract">Contract</a>
+        <a class="nav-link" href="../clones/" data-i18n="nav.clones">Clones</a>
+        <a class="nav-link" href="../radar/" data-i18n="nav.radar">Radar</a>
+        <a class="nav-link" href="../foundation/" aria-current="page" data-i18n="nav.foundation">Foundation</a>
+        <a class="nav-link" href="../why/" data-i18n="nav.why">Why</a>
+        <a class="nav-link" href="../method/" data-i18n="nav.method">Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="page-head">
+      <h1 data-i18n="foundation.title">Foundation Transparency</h1>
+      <p data-i18n="foundation.sub">Verification of tapeout.foundation endpoints, on-chain multisig balances, grant BEM rate staleness, and unpublished governance records as of 2026-12-10.</p>
+    </section>
+
+    <section class="section" aria-labelledby="live-grants-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="live-grants-heading">Live grants.json and multisig status</h2>
+          <p>Snapshot verified 2026-12-10 13:09 Dhaka (+06). Re-verify queries tapeout.foundation (with foundation.tapeout.net fallback) and BSC JSON-RPC directly from your browser.</p>
+        </div>
+        <button id="foundation-refresh-btn" class="btn-secondary btn-sm" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M13.25 3.25v3.25H10"/><path d="M2.75 12.75V9.5H6"/><path d="M12.95 6.5A5.25 5.25 0 0 0 3.8 4.8L2.75 6"/><path d="M3.05 9.5a5.25 5.25 0 0 0 9.15 1.7l1.05-1.2"/></svg>
+          <span data-i18n="common.reverify">Re-verify live</span>
+        </button>
+      </div>
+
+      <div id="foundation-live-status" class="alert-bar alert-bar-warn" aria-live="polite" style="margin-bottom: var(--sp-4);">
+        <div>
+          <strong>grants.json status: [] (empty array)</strong>
+          <div>Checked 2026-12-10 at foundation.tapeout.net/data/grants.json; listing due 2026-12-11.</div>
+        </div>
+        <span id="foundation-live-badge" class="badge badge-warn">Snapshot 2026-12-10</span>
+      </div>
+
+      <div class="panel-grid" style="margin-bottom: var(--sp-4);">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Multisig balance (BSC)</h3>
+            <span class="badge badge-verified">RPC verified</span>
+          </div>
+          <dl class="kv-list">
+            <dt>Multisig address</dt>
+            <dd class="addr">0x04B649076a11819EF7AdA36e02DD55e0923550Ee</dd>
+            <dt>Verified balance</dt>
+            <dd id="multisig-balance-live" class="num">3,660.92 BEM (checked via BSC RPC at 13:09 Dhaka 2026-12-10)</dd>
+            <dt>Threshold</dt>
+            <dd>3 / 5 (BSC and X Layer claimed; X Layer address unpublished)</dd>
+            <dt>Signer identities</dt>
+            <dd>Unpublished (33 days past 2026-11-07 promise)</dd>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Accelerate pool and PoB index</h3>
+            <span class="badge badge-warn">Rules unpublished</span>
+          </div>
+          <dl class="kv-list">
+            <dt>Accelerate pool</dt>
+            <dd class="num">326.01 BEM</dd>
+            <dt>Accelerate status</dt>
+            <dd>No rules published, no winners published</dd>
+            <dt>PoB index</dt>
+            <dd id="foundation-pob-count" class="num">0 / 14 blocks (data/pob/index.json returns <code>{"blocks": []}</code>)</dd>
+            <dt>Grants listing due</dt>
+            <dd class="num">2026-12-11</dd>
+          </dl>
+        </article>
+      </div>
+
+      <div id="live-grants-table-wrap" class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Applicant</th>
+              <th>Track</th>
+              <th class="num">Score</th>
+              <th>Recusal</th>
+              <th>Payment</th>
+            </tr>
+          </thead>
+          <tbody id="live-grants-tbody">
+            <tr>
+              <td colspan="5">Live grants.json currently returns [] (0 grants published as of 2026-12-10; listing due 2026-12-11). Click Re-verify live to populate rows automatically if grants ship.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="staleness-calc-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="staleness-calc-heading">USD-to-BEM staleness calculator</h2>
+          <p>Printed BEM grant figures imply roughly $24/BEM against $6.74 live (CoinGecko) and $6.80 7-day median, a 3.56x gap.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom: var(--sp-4);">
+        <div class="form-grid">
+          <div class="field">
+            <label for="usd-calc-input">Grant USD amount</label>
+            <input id="usd-calc-input" class="input num" type="number" min="0" step="10" value="250" inputmode="decimal">
+            <span class="field-hint">Enter any USD figure or pick a Foundation grant track preset below.</span>
+          </div>
+          <div class="field">
+            <label>Track presets</label>
+            <div class="btn-row">
+              <button class="btn-secondary btn-sm" type="button" data-usd-preset="120">Micro min ($120)</button>
+              <button class="btn-secondary btn-sm" type="button" data-usd-preset="250">Micro max ($250)</button>
+              <button class="btn-secondary btn-sm" type="button" data-usd-preset="500">Builder min ($500)</button>
+              <button class="btn-secondary btn-sm" type="button" data-usd-preset="370">Retro min ($370)</button>
+              <button class="btn-secondary btn-sm" type="button" data-usd-preset="610">Audit max ($610)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="usd-calc-output" aria-live="polite">
+          <div class="stat-card">
+            <div class="stat-label">At Foundation implied $24/BEM</div>
+            <div id="calc-implied-bem" class="stat-value num">10.42 BEM</div>
+            <div class="stat-meta">Implied printed rate</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">At 7-day median $6.80/BEM</div>
+            <div id="calc-median-bem" class="stat-value num">36.76 BEM</div>
+            <div class="stat-meta">Range $6.19 to $7.93</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">At live CoinGecko $6.74/BEM</div>
+            <div id="calc-live-bem" class="stat-value num">37.09 BEM</div>
+            <div class="stat-meta">Spot rate 2026-12-10</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Staleness gap</div>
+            <div id="calc-gap-ratio" class="stat-value num">3.56x</div>
+            <div id="calc-gap-note" class="stat-meta">Micro $120-$250 = 17.6-36.8 BEM, not 5-10 BEM</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Grant track</th>
+              <th class="num">Stated USD range</th>
+              <th class="num">Site printed BEM</th>
+              <th class="num">Equivalent at $6.80 7d median</th>
+              <th>Discrepancy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Micro</td>
+              <td class="num">$120-$250</td>
+              <td class="num">5-10 BEM</td>
+              <td class="num">17.6-36.8 BEM</td>
+              <td>Implies ~$24-$25/BEM (3.56x gap)</td>
+            </tr>
+            <tr>
+              <td>Builder</td>
+              <td class="num">$500-$1,200</td>
+              <td class="num">21-51 BEM</td>
+              <td class="num">73.5-176.5 BEM</td>
+              <td>Implies ~$23.5-$24/BEM</td>
+            </tr>
+            <tr>
+              <td>Retro</td>
+              <td class="num">$370-$730</td>
+              <td class="num">15-30 BEM</td>
+              <td class="num">54.4-107.4 BEM</td>
+              <td>Implies ~$24.3-$24.7/BEM</td>
+            </tr>
+            <tr>
+              <td>Audit</td>
+              <td class="num">max $610</td>
+              <td class="num">25 BEM</td>
+              <td class="num">89.7 BEM</td>
+              <td>Implies ~$24.4/BEM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="missing-docs-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="missing-docs-heading">Missing documents and broken references</h2>
+          <p>Documents referenced by foundation.tapeout.net or promised on public timelines, verified on 2026-12-10.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Document or record</th>
+              <th>Observed status (2026-12-10)</th>
+              <th>Contradiction or impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Community Charter</td>
+              <td><span class="badge badge-revoked">Unpublished (404)</span></td>
+              <td>grant-application.txt §9 requires applicants to attest they have read the Community Charter.</td>
+            </tr>
+            <tr>
+              <td>Grants policy</td>
+              <td><span class="badge badge-revoked">Unpublished (404)</span></td>
+              <td>grant-application.txt §9 requires reading the grants policy, and §6 cites sections 7-8 of an unpublished document.</td>
+            </tr>
+            <tr>
+              <td>Multisig signer names</td>
+              <td><span class="badge badge-warn">Unpublished</span></td>
+              <td>Promised by 2026-11-07 (11-07); 33 days overdue as of 2026-12-10.</td>
+            </tr>
+            <tr>
+              <td>Treasury ledger</td>
+              <td><span class="badge badge-revoked">HTTP 404</span></td>
+              <td>No public inflow/outflow ledger is published; only the BSC multisig balance (3,660.92 BEM) is verifiable on-chain.</td>
+            </tr>
+            <tr>
+              <td>Proof-of-Build (PoB) index</td>
+              <td><span class="badge badge-unverified">0 / 14</span></td>
+              <td>data/pob/index.json returns <code>{"blocks": []}</code>; /pob and /proof-of-build return HTTP 404.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p data-i18n="footer.disclaimer">TapeTrust is an independent community verification tool, not an official TapeOut product. Snapshot data verified on 2026-12-09 and 2026-12-10.</p>
+        <p>Data snapshot dates: 2026-12-10 on-chain, GoPlus, and Foundation checks; 2026-12-09 baseline audit; 2026-12-07T08:30Z Radar snapshot.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../registry/" data-i18n="nav.registry">Registry</a>
+        <a href="../contract/" data-i18n="nav.contract">Contract</a>
+        <a href="../clones/" data-i18n="nav.clones">Clones</a>
+        <a href="../radar/" data-i18n="nav.radar">Radar</a>
+        <a href="../foundation/" data-i18n="nav.foundation">Foundation</a>
+        <a href="../why/" data-i18n="nav.why">Why</a>
+        <a href="../method/" data-i18n="nav.method">Method</a>
+        <span data-i18n="footer.apiLabel">JSON feeds:</span>
+        <a href="../api/registry.json">/api/registry.json</a>
+        <a href="../api/clones.json">/api/clones.json</a>
+        <a href="../api/contract.json">/api/contract.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/tools.js"></script>
+</body>
+</html>

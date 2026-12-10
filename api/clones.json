@@ -1,0 +1,399 @@
+{
+  "schemaVersion": "1.1",
+  "refreshedAtUtc": "2026-12-10T11:51:36.759Z",
+  "snapshotLabel": "2026-12-10 13:11 Dhaka (+06)",
+  "canonicalBem": {
+    "address": "0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a",
+    "chain": "BSC (BNB Smart Chain)",
+    "priceDexScreenerUsd": 6.41,
+    "priceCoinGeckoUsd": 6.74,
+    "deepestPoolLiquidityUsd": 95043,
+    "holders": 16963
+  },
+  "evidenceRule": "Objective flags and risk shapes only. Every clone entry records No evidence of scam found.",
+  "bscClones": [
+    {
+      "id": "B1",
+      "name": "BEM",
+      "contract": "0x7a63a9ee97b98094b9c45071cbfb2dbac2e6ffff",
+      "venue": "Four.meme",
+      "pair": "BEM/BNB",
+      "pairedAgainst": "BNB",
+      "liquidity": "$3.6K",
+      "price": "$0.000004462",
+      "pairCreated": "2026-10-07",
+      "holders": "2 (top 10 hold 100%)",
+      "deployer": "unknown / four.meme",
+      "flags": "Dexonomics: Negligible liquidity, high rug risk, Grade F 40/100; GoPlus: is_honeypot: 0, is_mintable: 0, is_open_source: 1, owner 0x000...000, launchpad four.meme, 99.9999% held by one contract wallet",
+      "riskShape": "Name/symbol copy, concentrated holder, no evidence of scam found"
+    },
+    {
+      "id": "B2",
+      "name": "BEM",
+      "contract": "0x46fca5e03a602acb5d8e9201c2d0060feee26d53",
+      "venue": "PancakeSwap V2",
+      "pair": "BEM/WBNB",
+      "pairedAgainst": "WBNB",
+      "liquidity": "$14.5K",
+      "price": "$6.26e-7",
+      "pairCreated": "2026-09-14",
+      "holders": "3",
+      "deployer": "0x1cf63a87e5a9f5b460e4a0d2869ed90721804329",
+      "flags": "Dexonomics Grade C 62/100; GoPlus: is_mintable: 1, is_open_source: 0, honeypot_with_same_creator: 1607, is_honeypot: absent (null), 24h: 3 buys, 0 sells",
+      "riskShape": "Mintable, unverified source, creator linked to 1,607 honeypots, no evidence of scam found"
+    },
+    {
+      "id": "B3",
+      "name": "BEM",
+      "contract": "0x0c35c99a23b76056499708cfb24f31ce86f9ffff",
+      "venue": "PancakeSwap V2",
+      "pair": "BEM/ASTER",
+      "pairedAgainst": "ASTER",
+      "liquidity": "$691",
+      "price": "$0.000001247",
+      "pairCreated": "2026-10-13",
+      "holders": "76-79 (top 10 hold 80.1%)",
+      "deployer": "unknown",
+      "flags": "Dexonomics Grade F 37/100, Negligible liquidity + Volume far exceeds liquidity (24h vol $17.4K ~25x pool, 318 buys / 565 sells); GoPlus: is_honeypot: 0, is_mintable: 0, buy tax 0.01, sell tax 0.0098",
+      "riskShape": "High volume-to-liquidity ratio, no evidence of scam found"
+    },
+    {
+      "id": "T1",
+      "name": "TapeOut",
+      "contract": "0xb6b7f6d0589e6bb209f9c6b043beadf54cd74444",
+      "venue": "Four.meme",
+      "pair": "TapeOut/BNB",
+      "pairedAgainst": "BNB",
+      "liquidity": "$3.2K",
+      "price": "$0.000004036",
+      "pairCreated": "2026-08-23",
+      "holders": "2 (top 10 hold 100%)",
+      "deployer": "unknown / four.meme",
+      "flags": "Dexonomics Grade F 40/100; GoPlus: is_honeypot: 0, is_mintable: 0, owner 0x000...000, launchpad four.meme",
+      "riskShape": "No official TapeOut fungible token exists; no evidence of scam found"
+    },
+    {
+      "id": "T2",
+      "name": "TapeOut",
+      "contract": "0x02aa009647b72c275bd90e1e48245d8b1514ffff",
+      "venue": "Four.meme",
+      "pair": "TapeOut/BNB",
+      "pairedAgainst": "BNB",
+      "liquidity": "$3.4K",
+      "price": "$0.000004212",
+      "pairCreated": "2026-09-13",
+      "holders": "2 (top 10 hold 100%)",
+      "deployer": "unknown / four.meme",
+      "flags": "Dexonomics Grade F 40/100; GoPlus: is_honeypot: 0, is_mintable: 0, owner 0x000...000",
+      "riskShape": "Name copy, no evidence of scam found"
+    },
+    {
+      "id": "T3",
+      "name": "TapeOut",
+      "contract": "0x3142892d1ae4b98eaf9e0471445f5474be0e7777",
+      "venue": "Flap DEX",
+      "pair": "TapeOut / real BEM (main pool) + 2 tiny TapeOut/BNB pools",
+      "pairedAgainst": "Real BEM (main pool)",
+      "liquidity": "$4,985.45 (main pool)",
+      "price": "$0.00000473",
+      "pairCreated": "2026-09-09",
+      "holders": "308",
+      "deployer": "0x8dbef7eee8c691dc802f8e563112eb3adcbb5b23",
+      "flags": "GoPlus: is_honeypot: 0, is_mintable: 0, buy tax 0, sell tax 0.0099, launchpad Flap; TokenGems 27/100; 24h vol $1.06",
+      "riskShape": "Largest TapeOut-named clone, paired against real BEM, same deployer as H1 (link, not accusation), no evidence of scam found"
+    },
+    {
+      "id": "H1",
+      "name": "Behemoth",
+      "contract": "0x4E8fc9E5a6D2b9C6e7ca8b923661CA4E78087777",
+      "venue": "PancakeSwap V2",
+      "pair": "Behemoth/WBNB",
+      "pairedAgainst": "WBNB",
+      "liquidity": "$14,320.44",
+      "price": "not specified",
+      "pairCreated": "unknown",
+      "holders": "4,093",
+      "deployer": "0x8dbef7eee8c691dc802f8e563112eb3adcbb5b23",
+      "flags": "GoPlus: is_honeypot: 0, is_mintable: 0; same deployer as T3",
+      "riskShape": "Biggest clone-adjacent token by liquidity and holders; official Behemoth processor is 0x1F5C...f12C per bembsc.net; no evidence of scam found"
+    },
+    {
+      "id": "H2",
+      "name": "Behemoth",
+      "contract": "0x732B1b123217F418a5be18580100A2209FD0234f",
+      "venue": "PancakeSwap V3",
+      "pair": "Behemoth/WBNB",
+      "pairedAgainst": "WBNB",
+      "liquidity": "$6,216.21 TVL",
+      "price": "Unresolved conflict ($0.059 vs $0.000009018)",
+      "pairCreated": "unknown",
+      "holders": "not returned",
+      "deployer": "unknown",
+      "flags": "GoPlus: no data returned; price conflict across aggregators",
+      "riskShape": "Unverified GoPlus data, no evidence of scam found"
+    },
+    {
+      "id": "H3",
+      "name": "Behemoth",
+      "contract": "0x68E4AB10D8D5570b47eD261C15fc8457Da2d7777",
+      "venue": "PancakeSwap",
+      "pair": "Behemoth / real BEM",
+      "pairedAgainst": "Real BEM",
+      "liquidity": "$2,039 TVL",
+      "price": "not specified",
+      "pairCreated": "unknown",
+      "holders": "not returned",
+      "deployer": "unknown",
+      "flags": "GoPlus: no data returned",
+      "riskShape": "Paired against real BEM, GoPlus no data, no evidence of scam found"
+    },
+    {
+      "id": "H4",
+      "name": "Behemoth",
+      "contract": "0x1ebB4f5B00864F39050A1158D0E15aF9D1d7fFFF",
+      "venue": "PancakeSwap",
+      "pair": "Behemoth/ASTER",
+      "pairedAgainst": "ASTER",
+      "liquidity": "$126.89",
+      "price": "not specified",
+      "pairCreated": "unknown",
+      "holders": "not returned",
+      "deployer": "unknown",
+      "flags": "GoPlus: no data returned",
+      "riskShape": "Tiny pool, GoPlus no data, no evidence of scam found"
+    }
+  ],
+  "solanaCluster": {
+    "countLabel": "7+ pump.fun listings",
+    "marketCapRange": "~$2,000-$2,337",
+    "txnsEstimate": "~0 txns",
+    "featuredPairAddress": "9voBGU4SyB3fXkikMwsCuqMDbTg4eFEbtDb3YNeaAzBr",
+    "note": "Mint addresses returned null via DexScreener pairs API. Listing 9voBGU4SyB3fXkikMwsCuqMDbTg4eFEbtDb3YNeaAzBr links tapeout.world (not official tapeout.net). No evidence of scam found."
+  },
+  "nonClones": [
+    {
+      "name": "Bemil",
+      "symbol": "BEM",
+      "status": "Same ticker, not a clone",
+      "detail": "Play-to-Earn game token, 15,337 holders, predates TapeOut."
+    },
+    {
+      "name": "Bitcoin Empire",
+      "symbol": "BEM",
+      "status": "Same ticker, not a clone",
+      "detail": "Pools from Feb 2022, predates TapeOut by 4+ years."
+    },
+    {
+      "name": "Baby Elon M / BEM V2",
+      "symbol": "BEM",
+      "status": "Same ticker, not a clone",
+      "detail": "Old dead meme pairs unrelated to TapeOut."
+    },
+    {
+      "name": "TapeOut Atlas",
+      "symbol": "ATLAS",
+      "status": "Different symbol, not a clone",
+      "detail": "Different symbol, paired against real BEM, not a clone."
+    }
+  ],
+  "unrelatedHardwareOrgs": [
+    {
+      "org": "TinyTapeout",
+      "name": "Tiny Tapeout",
+      "githubUrl": "https://github.com/orgs/TinyTapeout/repositories",
+      "website": "https://tinytapeout.com/",
+      "publicRepos": 436,
+      "checkedDate": "2026-12-10",
+      "note": "Open-source ASIC silicon chip shuttle project. Unrelated to the TapeOut crypto protocol or BEM token, and explicitly excluded by TapeOut Radar's ASIC filter."
+    }
+  ],
+  "refreshStatus": {
+    "refreshedAtUtc": "2026-12-10T11:51:36.759Z",
+    "bscRpc": {
+      "ok": true,
+      "source": "https://bsc-dataseed.binance.org",
+      "error": null
+    },
+    "goPlus": {
+      "ok": true,
+      "error": null
+    },
+    "dexScreener": {
+      "ok": true,
+      "error": null
+    },
+    "dexWatchScan": {
+      "ok": true,
+      "queries": [
+        "BEM",
+        "TapeOut",
+        "CUBE",
+        "Behemoth"
+      ],
+      "candidateCount": 11,
+      "errors": [
+        "TapeOut: No DEX pairs returned."
+      ]
+    },
+    "foundationGrants": {
+      "ok": true,
+      "url": "https://tapeout.foundation/data/grants.json",
+      "error": null
+    },
+    "foundationPob": {
+      "ok": true,
+      "url": "https://tapeout.foundation/data/pob/index.json",
+      "error": null
+    },
+    "alerts": {
+      "sent": [],
+      "skipped": "no-webhook-configured",
+      "errors": []
+    }
+  },
+  "newCandidates": [
+    {
+      "chainId": "bsc",
+      "dexId": "pancakeswap",
+      "pairAddress": "0x0CbaEc8aB8b39d717144fbbf59c400E057821C86",
+      "baseAddress": "0x329471c12726D82e78cE25E79B05F5503BAC7777",
+      "baseSymbol": "BEM矿机",
+      "baseName": "BEM矿机",
+      "liquidityUsd": 1187,
+      "priceUsd": "0.000001699",
+      "url": "https://dexscreener.com/bsc/0x0cbaec8ab8b39d717144fbbf59c400e057821c86",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-10T11:51:36.759Z"
+    },
+    {
+      "chainId": "solana",
+      "dexId": "pumpfun",
+      "pairAddress": "HSTxY5v5hyS5DUFV1BSTCBSUqHGZcv2vb4RF8SXbpknp",
+      "baseAddress": "AD22zTyhff7ANDik42xa25VTqW8RcrikMoYHN5XDpump",
+      "baseSymbol": "BEM",
+      "baseName": "BABY ELON MUSK",
+      "liquidityUsd": null,
+      "priceUsd": "0.000001741",
+      "url": "https://dexscreener.com/solana/hstxy5v5hys5dufv1bstcbsuqhgzcv2vb4rf8sxbpknp",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-10T11:51:36.759Z"
+    },
+    {
+      "chainId": "ethereum",
+      "dexId": "uniswap",
+      "pairAddress": "0xF6C3595cBd6858B47E93c83312CEF89750cEA3A4",
+      "baseAddress": "0xDf801468a808a32656D2eD2D2d80B72A129739f4",
+      "baseSymbol": "CUBE",
+      "baseName": "Somnium Space Cubes",
+      "liquidityUsd": 53679,
+      "priceUsd": "0.04269",
+      "url": "https://dexscreener.com/ethereum/0xf6c3595cbd6858b47e93c83312cef89750cea3a4",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-10T11:51:36.759Z"
+    },
+    {
+      "chainId": "ethereum",
+      "dexId": "uniswap",
+      "pairAddress": "0xc62bF2c79f34fF24e2f97982af4f064161ed8949",
+      "baseAddress": "0x93C9175E26F57d2888c7Df8B470C9eeA5C0b0A93",
+      "baseSymbol": "BCUBE",
+      "baseName": "b-cube.ai Token",
+      "liquidityUsd": 7925,
+      "priceUsd": "0.0001509",
+      "url": "https://dexscreener.com/ethereum/0xc62bf2c79f34ff24e2f97982af4f064161ed8949",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-10T11:51:36.759Z"
+    },
+    {
+      "chainId": "robinhood",
+      "dexId": "flapsh",
+      "pairAddress": "0x83658b52d3c17A56EF345A271d771F6919232cf9",
+      "baseAddress": "0xc04Ef50a167E208f13930D2b7bCd079E77587777",
+      "baseSymbol": "CUBE",
+      "baseName": "The Jesse'S Cube",
+      "liquidityUsd": 7339,
+      "priceUsd": "0.000003314",
+      "url": "https://dexscreener.com/robinhood/0x83658b52d3c17a56ef345a271d771f6919232cf9",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-10T11:51:36.759Z"
+    },
+    {
+      "chainId": "base",
+      "dexId": "uniswap",
+      "pairAddress": "0xb438392a80183ec89ea765cb7a6c9785246c52c283540b6949bd7b20446aa7d0",
+      "baseAddress": "0xb200000000000000000000F95bD69D7425552301",
+      "baseSymbol": "Cube",
+      "baseName": "The jesse's Cube",
+      "liquidityUsd": 3873,
+      "priceUsd": "0.000003871",
+      "url": "https://dexscreener.com/base/0xb438392a80183ec89ea765cb7a6c9785246c52c283540b6949bd7b20446aa7d0",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-10T11:51:36.759Z"
+    },
+    {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "pairAddress": "3PEBHf6wjH1gXFRHkn2xCebThMyXq5cUkxcP9bVrpYwm",
+      "baseAddress": "29WpuZShL6Ds77bRFS9LSBDUcg5LXukccAZMk2ke3DpT",
+      "baseSymbol": "CUBE",
+      "baseName": "The Cube",
+      "liquidityUsd": 233,
+      "priceUsd": "0.8433",
+      "url": "https://dexscreener.com/solana/3pebhf6wjh1gxfrhkn2xcebthmyxq5cukxcp9bvrpywm",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-10T11:51:36.759Z"
+    },
+    {
+      "chainId": "solana",
+      "dexId": "raydium",
+      "pairAddress": "9gc3sNKpG4WUHgpNH7c5ZwSfh7zkorLYSQiadLtzZF2t",
+      "baseAddress": "KUPoVbJmipJb1M7xzQEND5w7u1BbmBytu9wZ2QPjQx4",
+      "baseSymbol": "CUBE",
+      "baseName": "Cubecoin",
+      "liquidityUsd": 111,
+      "priceUsd": "0.0004322",
+      "url": "https://dexscreener.com/solana/9gc3snkpg4wuhgpnh7c5zwsfh7zkorlysqiadltzzf2t",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-10T11:51:36.759Z"
+    },
+    {
+      "chainId": "elysium",
+      "dexId": "uniswap",
+      "pairAddress": "0x57f0974e779042090f5a6bb2d3953e15ad9001ca634b36d3629e95132d26cf39",
+      "baseAddress": "0x65BA5019F90D2806b91bd68EDBC4Be0A79a79244",
+      "baseSymbol": "CUBE",
+      "baseName": "Cubeline",
+      "liquidityUsd": null,
+      "priceUsd": "0.000003918",
+      "url": "https://dexscreener.com/elysium/0x57f0974e779042090f5a6bb2d3953e15ad9001ca634b36d3629e95132d26cf39",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-10T11:51:36.759Z"
+    },
+    {
+      "chainId": "solana",
+      "dexId": "pumpfun",
+      "pairAddress": "gojP3V8gGFMNmkKyg38YCyKGGDSA4cxH72rpZVdTBL5",
+      "baseAddress": "4xFkghY7hysKBCbhCZgYDydR5KByZfSb7TL22tTpump",
+      "baseSymbol": "ICECUBE",
+      "baseName": "Ice Cube",
+      "liquidityUsd": null,
+      "priceUsd": "0.000001707",
+      "url": "https://dexscreener.com/solana/gojp3v8ggfmnmkkyg38ycykggdsa4cxh72rpzvdtbl5",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-10T11:51:36.759Z"
+    },
+    {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "pairAddress": "3d3aDPCQLoRpXCqDTMNCvws2N5GqChyYiWa5CdT9rQyA",
+      "baseAddress": "GenSmosukNRBzEv1BQvZKs3Jbe2FdB26AyDr2FVJmoon",
+      "baseSymbol": "BEHCEL",
+      "baseName": "Behemoth Cello",
+      "liquidityUsd": 2,
+      "priceUsd": "0.05330",
+      "url": "https://dexscreener.com/solana/3d3adpcqlorpxcqdtmncvws2n5gqchyyiwa5cdt9rqya",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-10T11:51:36.759Z"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+/* hallmark: v2.0.0 | theme: tapetrust-light | genre: modern-minimal | signature: 30-second contract & NAND verifier | copy: verbatim */
+/* critique: crisp white Swiss datasheet ledger with carbon ink, amber verification accents, tabular figures, zero slop */
+
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --surface-raised: #eef0f4;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --border: rgba(16, 20, 24, 0.10);
+  --border-strong: rgba(16, 20, 24, 0.20);
+
+  --text: #101418;
+  --text-secondary: #37414d;
+  --text-muted: #576371;
+
+  --accent: #8a5000;
+  --accent-fill: #ffc24b;
+  --accent-ink: #101418;
+  --accent-bg: rgba(255, 194, 75, 0.18);
+  --accent-border: rgba(138, 80, 0, 0.34);
+
+  --btn-primary-bg: #101418;
+  --btn-primary-ink: #ffffff;
+  --btn-primary-hover: #1d242c;
+
+  --danger: #b42318;
+  --danger-bg: rgba(180, 35, 24, 0.08);
+  --danger-border: rgba(180, 35, 24, 0.28);
+
+  --ok: #137347;
+  --ok-bg: rgba(19, 115, 71, 0.09);
+  --ok-border: rgba(19, 115, 71, 0.28);
+
+  --warn: #9a5b00;
+  --warn-bg: rgba(217, 119, 6, 0.10);
+  --warn-border: rgba(154, 91, 0, 0.30);
+
+  --neutral-bg: rgba(16, 20, 24, 0.05);
+  --dot-grid: rgba(16, 20, 24, 0.07);
+
+  --shadow-sm: 0 1px 2px rgba(16, 20, 24, 0.05), 0 1px 1px rgba(16, 20, 24, 0.03);
+  --shadow-md: 0 8px 24px rgba(16, 20, 24, 0.06), 0 2px 6px rgba(16, 20, 24, 0.04);
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 28px;
+  --sp-8: 32px;
+  --sp-9: 36px;
+  --sp-10: 40px;
+  --sp-11: 44px;
+  --sp-12: 48px;
+  --sp-13: 52px;
+  --sp-14: 56px;
+  --sp-15: 60px;
+  --sp-16: 64px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+
+  --container: 1160px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
