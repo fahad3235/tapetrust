@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.1",
-  "refreshedAtUtc": "2026-12-16T16:27:34.748Z",
+  "refreshedAtUtc": "2026-12-17T12:01:34.117Z",
   "snapshotLabel": "2026-12-10 13:11 Dhaka (+06)",
   "livePobSlots": {
     "filled": 0,
     "total": 14,
     "statusLabel": "EMPTY SLOTS, WAITING FOR THE FIRST VERIFIED WORK",
-    "snapshotTime": "2026-12-16T16:27:34.748Z",
+    "snapshotTime": "2026-12-17T12:01:34.117Z",
     "blocks": []
   },
   "grants": {
@@ -17,8 +17,8 @@
   "multisig": {
     "address": "0x04B649076a11819EF7AdA36e02DD55e0923550Ee",
     "threshold": "3 / 5 (BSC and X Layer claimed; X Layer address unpublished)",
-    "balanceBem": 3765.32,
-    "checked": "2026-12-16T16:27:34.748Z"
+    "balanceBem": 4278.7,
+    "checked": "2026-12-17T12:01:34.117Z"
   },
   "demoNotice": "Live Proof-of-Build slots are 0 / 14. The entries and builder profiles below are DEMO examples only.",
   "demoEntries": [
@@ -95,7 +95,7 @@
     }
   ],
   "refreshStatus": {
-    "refreshedAtUtc": "2026-12-16T16:27:34.748Z",
+    "refreshedAtUtc": "2026-12-17T12:01:34.117Z",
     "bscRpc": {
       "ok": true,
       "source": "https://bsc-dataseed.binance.org",
@@ -117,7 +117,7 @@
         "CUBE",
         "Behemoth"
       ],
-      "candidateCount": 7,
+      "candidateCount": 10,
       "errors": [
         "TapeOut: No DEX pairs returned."
       ]
