@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.1",
-  "refreshedAtUtc": "2026-12-25T12:46:48.625Z",
+  "refreshedAtUtc": "2026-12-26T12:04:02.177Z",
   "snapshotLabel": "2026-12-10 13:11 Dhaka (+06)",
   "canonicalBem": {
     "address": "0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a",
     "chain": "BSC (BNB Smart Chain)",
-    "priceDexScreenerUsd": 4.16,
+    "priceDexScreenerUsd": 4.28,
     "priceCoinGeckoUsd": 6.74,
-    "deepestPoolLiquidityUsd": 77632,
-    "holders": 17315
+    "deepestPoolLiquidityUsd": 77302,
+    "holders": 17321
   },
   "evidenceRule": "Objective flags and risk shapes only. Every clone entry records No evidence of scam found.",
   "bscClones": [
@@ -208,7 +208,7 @@
     }
   ],
   "refreshStatus": {
-    "refreshedAtUtc": "2026-12-25T12:46:48.625Z",
+    "refreshedAtUtc": "2026-12-26T12:04:02.177Z",
     "bscRpc": {
       "ok": true,
       "source": "https://bsc-dataseed.binance.org",
@@ -230,9 +230,9 @@
         "CUBE",
         "Behemoth"
       ],
-      "candidateCount": 12,
+      "candidateCount": 14,
       "errors": [
-        "TapeOut: No DEX pairs returned."
+        "Behemoth: No DEX pairs returned."
       ]
     },
     "foundationGrants": {
@@ -253,17 +253,56 @@
   },
   "newCandidates": [
     {
+      "chainId": "solana",
+      "dexId": "pumpfun",
+      "pairAddress": "C2K38qqw1VxmtfNUf9tyNXmmd45J7LmGMi6M96HEH7Ap",
+      "baseAddress": "DGVHS92F9wfGHd4sbaBLXemnjSnU8JXgB4aCRjxzwDph",
+      "baseSymbol": "TAPEOUT",
+      "baseName": "Tiny Tapeout",
+      "liquidityUsd": null,
+      "priceUsd": "0.000001717",
+      "url": "https://dexscreener.com/solana/c2k38qqw1vxmtfnuf9tynxmmd45j7lmgmi6m96heh7ap",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
+    },
+    {
       "chainId": "ethereum",
       "dexId": "uniswap",
       "pairAddress": "0xF6C3595cBd6858B47E93c83312CEF89750cEA3A4",
       "baseAddress": "0xDf801468a808a32656D2eD2D2d80B72A129739f4",
       "baseSymbol": "CUBE",
       "baseName": "Somnium Space Cubes",
-      "liquidityUsd": 55733,
-      "priceUsd": "0.04450",
+      "liquidityUsd": 56005,
+      "priceUsd": "0.04466",
       "url": "https://dexscreener.com/ethereum/0xf6c3595cbd6858b47e93c83312cef89750cea3a4",
       "label": "Unverified new deployment; no evidence of scam found",
-      "discoveredAtUtc": "2026-12-25T12:46:48.625Z"
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
+    },
+    {
+      "chainId": "base",
+      "dexId": "uniswap",
+      "pairAddress": "0xda99b102574da270a39a870d9e7d9803f7ecae7f5e1896892b1ae5fd687ea5fe",
+      "baseAddress": "0x071e3feFdA4c9cf55cA371A9DA05862A79D9305A",
+      "baseSymbol": "CUBE",
+      "baseName": "CUBE",
+      "liquidityUsd": 7019,
+      "priceUsd": "0.000007289",
+      "url": "https://dexscreener.com/base/0xda99b102574da270a39a870d9e7d9803f7ecae7f5e1896892b1ae5fd687ea5fe",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
+    },
+    {
+      "chainId": "solana",
+      "dexId": "meteora",
+      "pairAddress": "Cx5bHfuaGb7JtPd7BYJsyV6yFWgknzr44bbk5CKDYHSD",
+      "baseAddress": "DD8SzmbfyWKTMzHvJb5pGGx8dWxNkiCwZ1r9ZtjuBAGS",
+      "baseSymbol": "CUBE",
+      "baseName": "🟩 rarecube.tv",
+      "liquidityUsd": 3388,
+      "priceUsd": "0.000003308",
+      "url": "https://dexscreener.com/solana/cx5bhfuagb7jtpd7byjsyv6yfwgknzr44bbk5ckdyhsd",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
     },
     {
       "chainId": "robinhood",
@@ -272,24 +311,11 @@
       "baseAddress": "0x938d767F1CD789850867a881FDF09631F2e43714",
       "baseSymbol": "CUBE",
       "baseName": "Cube Computer",
-      "liquidityUsd": 3217,
-      "priceUsd": "0.000001954",
+      "liquidityUsd": 3279,
+      "priceUsd": "0.000002003",
       "url": "https://dexscreener.com/robinhood/0x8804ec96374d48fee465f593fa211339423065cf7236b8f0375c29ae450b2399",
       "label": "Unverified new deployment; no evidence of scam found",
-      "discoveredAtUtc": "2026-12-25T12:46:48.625Z"
-    },
-    {
-      "chainId": "base",
-      "dexId": "uniswap",
-      "pairAddress": "0xe587ca12d1757b5c16883bb3215d43b50ad4042c36da27752064c2bfb55f04c1",
-      "baseAddress": "0x0b316B5cb0ea284EA2da8bed1E040EfC74FD0301",
-      "baseSymbol": "Fancube",
-      "baseName": "Fantasy Cube",
-      "liquidityUsd": 2784,
-      "priceUsd": "0.000002783",
-      "url": "https://dexscreener.com/base/0xe587ca12d1757b5c16883bb3215d43b50ad4042c36da27752064c2bfb55f04c1",
-      "label": "Unverified new deployment; no evidence of scam found",
-      "discoveredAtUtc": "2026-12-25T12:46:48.625Z"
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
     },
     {
       "chainId": "solana",
@@ -298,11 +324,11 @@
       "baseAddress": "29WpuZShL6Ds77bRFS9LSBDUcg5LXukccAZMk2ke3DpT",
       "baseSymbol": "CUBE",
       "baseName": "The Cube",
-      "liquidityUsd": 242,
-      "priceUsd": "0.8699",
+      "liquidityUsd": 234,
+      "priceUsd": "0.8446",
       "url": "https://dexscreener.com/solana/3pebhf6wjh1gxfrhkn2xcebthmyxq5cukxcp9bvrpywm",
       "label": "Unverified new deployment; no evidence of scam found",
-      "discoveredAtUtc": "2026-12-25T12:46:48.625Z"
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
     },
     {
       "chainId": "solana",
@@ -311,24 +337,37 @@
       "baseAddress": "KUPoVbJmipJb1M7xzQEND5w7u1BbmBytu9wZ2QPjQx4",
       "baseSymbol": "CUBE",
       "baseName": "Cubecoin",
-      "liquidityUsd": 112,
-      "priceUsd": "0.0004390",
+      "liquidityUsd": 111,
+      "priceUsd": "0.0004323",
       "url": "https://dexscreener.com/solana/9gc3snkpg4wuhgpnh7c5zwsfh7zkorlysqiadltzzf2t",
       "label": "Unverified new deployment; no evidence of scam found",
-      "discoveredAtUtc": "2026-12-25T12:46:48.625Z"
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
     },
     {
       "chainId": "pulsechain",
       "dexId": "pulsex",
-      "pairAddress": "0x62eA0aD54dCaE1294eC69321F416fE46e56C51EC",
-      "baseAddress": "0xDf801468a808a32656D2eD2D2d80B72A129739f4",
-      "baseSymbol": "CUBE",
-      "baseName": "Somnium Space Cubes",
-      "liquidityUsd": 2,
-      "priceUsd": "0.00005268",
-      "url": "https://dexscreener.com/pulsechain/0x62ea0ad54dcae1294ec69321f416fe46e56c51ec",
+      "pairAddress": "0x807255655Dd2E2A9aD315a0Aec8fEBd9CA078D79",
+      "baseAddress": "0x7eF21DE765324C8Def8145e7ba43f1062DF6F9d3",
+      "baseSymbol": "CUBE ㉾",
+      "baseName": "Cuban Cubes Of The Cuber Official",
+      "liquidityUsd": 4,
+      "priceUsd": "1611.62",
+      "url": "https://dexscreener.com/pulsechain/0x807255655dd2e2a9ad315a0aec8febd9ca078d79",
       "label": "Unverified new deployment; no evidence of scam found",
-      "discoveredAtUtc": "2026-12-25T12:46:48.625Z"
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
+    },
+    {
+      "chainId": "seiv2",
+      "dexId": "dragonswap",
+      "pairAddress": "0x728219E574a3b3069b7fE225e78ba8E50941b36F",
+      "baseAddress": "0x251906eD7f4374cF8749a7cB8f7c63964f958BE2",
+      "baseSymbol": "ICECUBE",
+      "baseName": "Ice Cube",
+      "liquidityUsd": 0,
+      "priceUsd": "0.00000000009385",
+      "url": "https://dexscreener.com/seiv2/0x728219e574a3b3069b7fe225e78ba8e50941b36f",
+      "label": "Unverified new deployment; no evidence of scam found",
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
     },
     {
       "chainId": "solana",
@@ -341,33 +380,20 @@
       "priceUsd": null,
       "url": "https://dexscreener.com/solana/6tatmtk2a7uxtocg99mtqtp4afnxjawm4nfcqgnjefrq",
       "label": "Unverified new deployment; no evidence of scam found",
-      "discoveredAtUtc": "2026-12-25T12:46:48.625Z"
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
     },
     {
       "chainId": "solana",
       "dexId": "pumpfun",
-      "pairAddress": "4kpY7FucECW9qtqvSdhT68YQRzSGpHG41io6PQQBjew2",
-      "baseAddress": "3spRgb647QmA49DE1BoZ2FY5BTjNrQo6LPA2ERbPpump",
-      "baseSymbol": "cube",
-      "baseName": "cube",
+      "pairAddress": "EwVy4EnuRUBEK4nsSqGWZL8KbhEp3ZEQyXEvE3NTXNbY",
+      "baseAddress": "E3BCtovFovxwFSdVLpUZLsHhAqidxFQTA65Xxgg8f5Sf",
+      "baseSymbol": "CUBE",
+      "baseName": "Cuban Cigars",
       "liquidityUsd": null,
-      "priceUsd": "0.000001701",
-      "url": "https://dexscreener.com/solana/4kpy7fucecw9qtqvsdht68yqrzsgphg41io6pqqbjew2",
+      "priceUsd": "0.000001741",
+      "url": "https://dexscreener.com/solana/ewvy4enurubek4nssqgwzl8kbhep3zeqyxeve3ntxnby",
       "label": "Unverified new deployment; no evidence of scam found",
-      "discoveredAtUtc": "2026-12-25T12:46:48.625Z"
-    },
-    {
-      "chainId": "solana",
-      "dexId": "pumpfun",
-      "pairAddress": "4KubacQuy6UaEa1AKvV9yLXBU2HTy2oKuagLcswQCZD8",
-      "baseAddress": "2V1dBSHNCTLsHJ9RLT4dafdpoW38ijK8hqG1cn2Zppg8",
-      "baseSymbol": "cube",
-      "baseName": "sulfur cube",
-      "liquidityUsd": null,
-      "priceUsd": "0.000001708",
-      "url": "https://dexscreener.com/solana/4kubacquy6uaea1akvv9ylxbu2hty2okuaglcswqczd8",
-      "label": "Unverified new deployment; no evidence of scam found",
-      "discoveredAtUtc": "2026-12-25T12:46:48.625Z"
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
     },
     {
       "chainId": "solana",
@@ -377,36 +403,36 @@
       "baseSymbol": "Pixel",
       "baseName": "Pixel Cube Cutting",
       "liquidityUsd": null,
-      "priceUsd": "0.000001875",
+      "priceUsd": "0.000001790",
       "url": "https://dexscreener.com/solana/ebelqmgqelcqd3rvbre5n2rqdwetfs1vzszynr3yyxvj",
       "label": "Unverified new deployment; no evidence of scam found",
-      "discoveredAtUtc": "2026-12-25T12:46:48.625Z"
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
     },
     {
       "chainId": "solana",
-      "dexId": "pumpswap",
-      "pairAddress": "KiYEyxkonRPPvub71yxcWi7pnzdGbrogYjeEjfDpwJ9",
-      "baseAddress": "7ZkJzK3wNYghn4EQHAUmTDaiRCqZPszhMAJQE9Dspump",
-      "baseSymbol": "Metacube",
-      "baseName": "META CUBE",
-      "liquidityUsd": 0,
-      "priceUsd": "0.2445",
-      "url": "https://dexscreener.com/solana/kiyeyxkonrppvub71yxcwi7pnzdgbrogyjeejfdpwj9",
+      "dexId": "pumpfun",
+      "pairAddress": "AfEYRguHKXS1zZqqno4qho2XMNPMXpbgNt222v9kBhvr",
+      "baseAddress": "F9uUFzJ3jiVfA9fRczex5vhLzpqZGznFs1mh7KZFpump",
+      "baseSymbol": "HOSTCUBE",
+      "baseName": "HOST CUBE PAD",
+      "liquidityUsd": null,
+      "priceUsd": "0.000001717",
+      "url": "https://dexscreener.com/solana/afeyrguhkxs1zzqqno4qho2xmnpmxpbgnt222v9kbhvr",
       "label": "Unverified new deployment; no evidence of scam found",
-      "discoveredAtUtc": "2026-12-25T12:46:48.625Z"
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
     },
     {
-      "chainId": "bsc",
-      "dexId": "uniswap",
-      "pairAddress": "0x60270dfbb7730c61594eb05b4c0d445a34078c167182fba21f6bc7b4413c0358",
-      "baseAddress": "0x0EEc1f26c475A5D4fc12FF470B79b5c22eD51010",
-      "baseSymbol": "behe",
-      "baseName": "behemoth",
-      "liquidityUsd": 12,
-      "priceUsd": "0.0000006770",
-      "url": "https://dexscreener.com/bsc/0x60270dfbb7730c61594eb05b4c0d445a34078c167182fba21f6bc7b4413c0358",
+      "chainId": "solana",
+      "dexId": "pumpfun",
+      "pairAddress": "CdvCeWbnDkQn3BYM4hN1NVepkAGvZyGvT2638dF82HcQ",
+      "baseAddress": "C1gbmywcPNFrgazkJAjRYvkpoRv9fo1XNbLNN91Lpump",
+      "baseSymbol": "$ICE",
+      "baseName": "ICE CUBE",
+      "liquidityUsd": null,
+      "priceUsd": "0.000001678",
+      "url": "https://dexscreener.com/solana/cdvcewbndkqn3bym4hn1nvepkagvzygvt2638df82hcq",
       "label": "Unverified new deployment; no evidence of scam found",
-      "discoveredAtUtc": "2026-12-25T12:46:48.625Z"
+      "discoveredAtUtc": "2026-12-26T12:04:02.177Z"
     }
   ]
 }
