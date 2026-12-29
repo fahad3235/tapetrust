@@ -1,13 +1,154 @@
 {
   "schemaVersion": "1.1",
-  "refreshedAtUtc": "2026-12-28T15:00:44.799Z",
+  "refreshedAtUtc": "2026-12-29T14:09:47.864Z",
   "snapshotLabel": "2026-12-10 13:11 Dhaka (+06)",
   "livePobSlots": {
-    "filled": 0,
+    "filled": 14,
     "total": 14,
     "statusLabel": "EMPTY SLOTS, WAITING FOR THE FIRST VERIFIED WORK",
-    "snapshotTime": "2026-12-28T15:00:44.799Z",
-    "blocks": []
+    "snapshotTime": "2026-12-29T14:09:47.864Z",
+    "blocks": [
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "presign-guard",
+        "title": "Finds risks in TapeRelay signing delegations",
+        "title_zh": "检查 TapeRelay 签名授权里的风险",
+        "pob_id": "Fizzl13",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/Fizzl13/presign-guard"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "OpenYouTape",
+        "title": "Build your own decentralized cinema",
+        "title_zh": "搭建自己的去中心化影厅",
+        "pob_id": "xiaozhanyangx",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/xiaozhanyangx/OpenYouTape"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "Gris",
+        "title": "Checks whether storage nodes keep files as promised",
+        "title_zh": "核验存储节点有没有按承诺保留文件",
+        "pob_id": "UEddy",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/UEddy/Gris"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "deweb-taperelay",
+        "title": "Cloud storage and sync layer for DeWEB",
+        "title_zh": "DeWEB 的云存储和同步层",
+        "pob_id": "yy54816464",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/yy54816464/deweb-taperelay"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "veil-vote",
+        "title": "Encrypted ballot delivery via TapeRelay",
+        "title_zh": "通过 TapeRelay 投递加密选票",
+        "pob_id": "mohammad-modares",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/mohammad-modares/veil-vote"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "unswappable",
+        "title": "A software download page that detects tampering",
+        "title_zh": "能发现文件被替换的软件下载页",
+        "pob_id": "iamdflame",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/iamdflame/unswappable"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "agentproof",
+        "title": "Verifiable work receipts for AI agents",
+        "title_zh": "给 AI Agent 的可验证工作收据",
+        "pob_id": "sandi215",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/sandi215/agentproof"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "spool",
+        "title": "Connects S3 applications to TapeRelay storage by changing one URL",
+        "title_zh": "改一个网址，就能把 S3 应用接到 TapeRelay 存储",
+        "pob_id": "miracle352",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/miracle352/spool"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "taperelay-community-examples",
+        "title": "Three standalone examples with offline self-tests",
+        "title_zh": "三个可独立运行、带离线自测的示例",
+        "pob_id": "spongemochi",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/spongemochi/taperelay-community-examples"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "tapedrop",
+        "title": "Embeddable download widget that verifies file integrity",
+        "title_zh": "可嵌入网页、会校验文件完整性的下载组件",
+        "pob_id": "novus77",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/novus77/tapedrop"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "tapedb",
+        "title": "A local-first database synchronised over TapeRelay",
+        "title_zh": "用 TapeRelay 同步的本地优先数据库",
+        "pob_id": "mdmosfikur6630-spec",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/mdmosfikur6630-spec/tapedb"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "tape-sentinel",
+        "title": "On-chain security alerts delivered via TapeRelay",
+        "title_zh": "通过 TapeRelay 推送链上安全告警",
+        "pob_id": "Qinjiasu",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/Qinjiasu/tape-sentinel"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "Gatewright",
+        "title": "Compiles rules into circuits and publishes sites via TapeRelay",
+        "title_zh": "把规则编译成电路，并通过 TapeRelay 发布网站",
+        "pob_id": "AlgofootPrint",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/AlgofootPrint/Gatewright"
+      },
+      {
+        "date": "2026-12-15",
+        "category": "code",
+        "project": "deweb-inbox",
+        "title": "Serverless encrypted forms for DeWEB",
+        "title_zh": "DeWEB 上不用服务器的加密表单",
+        "pob_id": "meftaa",
+        "url": "https://x.com/TapeOutCF/status/2132813922092888143",
+        "repo": "https://github.com/meftaa/deweb-inbox"
+      }
+    ]
   },
   "grants": {
     "count": 0,
@@ -18,7 +159,7 @@
     "address": "0x04B649076a11819EF7AdA36e02DD55e0923550Ee",
     "threshold": "3 / 5 (BSC and X Layer claimed; X Layer address unpublished)",
     "balanceBem": 4238.7,
-    "checked": "2026-12-28T15:00:44.799Z"
+    "checked": "2026-12-29T14:09:47.864Z"
   },
   "demoNotice": "Live Proof-of-Build slots are 0 / 14. The entries and builder profiles below are DEMO examples only.",
   "demoEntries": [
@@ -95,7 +236,7 @@
     }
   ],
   "refreshStatus": {
-    "refreshedAtUtc": "2026-12-28T15:00:44.799Z",
+    "refreshedAtUtc": "2026-12-29T14:09:47.864Z",
     "bscRpc": {
       "ok": true,
       "source": "https://bsc-dataseed.binance.org",
@@ -117,8 +258,10 @@
         "CUBE",
         "Behemoth"
       ],
-      "candidateCount": 9,
-      "errors": []
+      "candidateCount": 18,
+      "errors": [
+        "TapeOut: No DEX pairs returned."
+      ]
     },
     "foundationGrants": {
       "ok": true,
