@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "refreshedAtUtc": "2026-12-31T13:38:07.910Z",
+  "refreshedAtUtc": "2027-01-01T14:06:45.550Z",
   "snapshotLabel": "2026-12-10 13:11 Dhaka (+06)",
   "verdict": "\"No owner\" is TRUE. \"Permanently sealed\" as a supply guarantee is FALSE. The token has no owner and cannot be upgraded — but minting has no cap check, so the 21M figure is a display constant, not an enforced limit.",
   "bemToken": {
@@ -9,8 +9,8 @@
     "name": "BEM",
     "symbol": "BEM",
     "decimals": 8,
-    "totalSupply": "801699.03",
-    "totalSupplyBlock": 142568888,
+    "totalSupply": "816176.24",
+    "totalSupplyBlock": 142764617,
     "supplyDelta6h": "+1,220",
     "maxSupply": "21000000",
     "remainingSupply": "20308538.998",
@@ -22,9 +22,9 @@
     "price7dMedian": 6.8,
     "price7dMin": 6.19,
     "price7dMax": 7.93,
-    "priceDexScreener": 4.43,
-    "deepestPoolLiquidityUsd": 79207,
-    "holders": 17314
+    "priceDexScreener": 4.47,
+    "deepestPoolLiquidityUsd": 80039,
+    "holders": 17324
   },
   "bemMinter": {
     "address": "0x7e2e0dc66a3bd9103e69b766afa62d9f7b697b46",
@@ -66,14 +66,14 @@
     "sell_tax": "0",
     "honeypot_with_same_creator": "0",
     "is_in_dex": "1",
-    "holder_count": "17314",
-    "lp_holder_count": "43",
+    "holder_count": "17324",
+    "lp_holder_count": "41",
     "creator_address": "0x571d447f4f24688ec35ccf07f1d6993655f6af15",
     "creator_balance": "2979.32600302",
     "owner_address_present": false
   },
   "refreshStatus": {
-    "refreshedAtUtc": "2026-12-31T13:38:07.910Z",
+    "refreshedAtUtc": "2027-01-01T14:06:45.550Z",
     "bscRpc": {
       "ok": true,
       "source": "https://bsc-dataseed.binance.org",
@@ -95,7 +95,7 @@
         "CUBE",
         "Behemoth"
       ],
-      "candidateCount": 17,
+      "candidateCount": 13,
       "errors": []
     },
     "foundationGrants": {
